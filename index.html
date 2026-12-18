@@ -3900,16 +3900,6 @@ Jika tidak ada teks, balas {"items":[]}.`;
       el('rangeSpeechRate').addEventListener('input', (e) => { settings.speechRate = Number(e.target.value); el('valSpeechRate').textContent = `${settings.speechRate.toFixed(2)}x`; saveSettings(); });
       el('btnRefreshTts').addEventListener('click', renderTtsDiagnostics);
 
-      // PWA Install & Cache
-      const doInstall = async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice.catch(() => {});
-        deferredInstallPrompt = null;
-        el('btnInstallTop').classList.add('hidden');
-        el('btnInstallPwa').classList.add('hidden');
-      };
-      el('btnInstallTop').addEventListener('click', doInstall);
       // PWA Install
       const doInstall = async () => {
         if (!deferredInstallPrompt) return;

@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>THI goes to CHN — Penerjemah & Itinerary China</title>
+  <meta name="description" content="Penerjemah suara otomatis, dua arah, kamera AR real-time (ID ↔ VI & ID ↔ ZH), frasa wisata, dan itinerary China Winter Holiday 18–29 Des 2026." />
+  <meta name="theme-color" content="#1A73E8" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="THI goes to CHN" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <style>
+    /* ===================================================================== */
+    /* 1. DESIGN TOKENS & TEMA (100% LOKAL, BEBAS CDN / FONT LUAR)           */
+    /* ===================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+
+      --bg-outer: #E2E8F0;
+      --bg-app: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alpha: rgba(255, 255, 255, 0.92);
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-soft: #EDF2F7;
+
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      --accent: #1A73E8;
+      --accent-dark: #1557B0;
+      --accent-soft: #E8F1FE;
+      --accent-text: #1557B0;
+
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --emerald-text: #047857;
+
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+      --teal-text: #0F766E;
+
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --amber-text: #B45309;
+
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+      --rose-text: #BE123C;
+
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+      --indigo-text: #4338CA;
+
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.22);
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #020617;
+      --bg-app: #0B1120;
+      --bg-surface: #131C2E;
+      --bg-surface-alpha: rgba(19, 28, 46, 0.92);
+      --bg-subtle: #1E293B;
+      --border: #273549;
+      --border-soft: #1E293B;
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --accent: #3B82F6;
+      --accent-dark: #2563EB;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --accent-text: #93C5FD;
+
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.36);
+      --emerald-text: #6EE7B7;
+
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(20, 184, 166, 0.36);
+      --teal-text: #5EEAD4;
+
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.38);
+      --amber-text: #FCD34D;
+
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.38);
+      --rose-text: #FDA4AF;
+
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(99, 102, 241, 0.38);
+      --indigo-text: #A5B4FC;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 22px -6px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 44px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { border: 0; background: transparent; cursor: pointer; padding: 0; }
+    .hidden { display: none !important; }
+    .min-w-0 { min-width: 0; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* ===================================================================== */
+    /* 2. SHELL APLIKASI ANDROID                                             */
+    /* ===================================================================== */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-app);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    @media (min-width: 520px) {
+      .app-shell {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+    }
+    .ico { width: 20px; height: 20px; flex-shrink: 0; }
+    .ico-sm { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ===================================================================== */
+    /* 3. HEADER ATAS                                                        */
+    /* ===================================================================== */
+    .top-bar {
+      flex-shrink: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+      background: var(--bg-surface-alpha);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 13px;
+      background: linear-gradient(135deg, #1E3A8A 0%, #1A73E8 55%, #0EA5E9 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #FFFFFF; box-shadow: 0 6px 14px -4px rgba(26, 115, 232, 0.5); flex-shrink: 0;
+    }
+    .brand-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub-row { display: flex; align-items: center; gap: 5px; margin-top: 2px; min-width: 0; }
+    .net-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: #10B981; flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+    }
+    .net-dot.offline { background: #F43F5E; box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.25); }
+    .brand-sub { margin: 0; font-size: 10.5px; font-weight: 600; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-subtle); color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* ===================================================================== */
+    /* 4. AREA UTAMA & KOMPONEN UMUM                                         */
+    /* ===================================================================== */
+    .main-area { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+    .tab-view { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .scroll-list {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 10px 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .pair-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pair-chip {
+      padding: 9px 10px; border-radius: 14px; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-secondary); box-shadow: var(--shadow-sm); transition: all 0.16s ease;
+    }
+    .pair-chip.active {
+      background: linear-gradient(135deg, #1A73E8 0%, #0EA5E9 100%);
+      border-color: #1A73E8; color: #FFFFFF;
+      box-shadow: 0 6px 16px -6px rgba(26, 115, 232, 0.55);
+    }
+
+    .lang-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .lang-badge.id { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose-text); }
+    .lang-badge.vi { background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber-text); }
+    .lang-badge.zh { background: var(--teal-soft); border: 1px solid var(--teal-border); color: var(--teal-text); }
+
+    .sm-btn {
+      padding: 6px 10px; border-radius: 10px; font-size: 11px; font-weight: 700;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      transition: transform 0.1s ease;
+    }
+    .sm-btn:active { transform: scale(0.95); }
+    .sm-btn.primary { background: var(--accent-soft); border-color: rgba(26, 115, 232, 0.25); color: var(--accent-text); }
+    .sm-btn.danger { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose-text); }
+
+    .primary-btn {
+      padding: 11px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 800; color: #FFFFFF;
+      background: linear-gradient(135deg, #1A73E8 0%, #0EA5E9 100%);
+      box-shadow: 0 6px 14px -6px rgba(26, 115, 232, 0.55);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .primary-btn:active { transform: scale(0.97); }
+    .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .ghost-btn {
+      padding: 11px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 700;
+      background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .ghost-btn:active { transform: scale(0.97); }
+
+    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-icon { position: absolute; left: 11px; color: var(--text-muted); pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 9px 12px 9px 34px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--bg-surface); font-size: 12.5px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 13px; box-shadow: var(--shadow-sm);
+    }
+    .hint-pinyin { margin: 3px 0 0; font-size: 11px; font-weight: 600; color: var(--teal-text); line-height: 1.3; }
+    .hint-vi { margin: 3px 0 0; font-size: 11px; font-weight: 600; color: var(--amber-text); line-height: 1.3; }
+
+    .empty-state {
+      text-align: center; padding: 28px 16px; border-radius: 20px;
+      border: 1px dashed var(--border); background: var(--bg-surface); color: var(--text-muted);
+    }
+    .empty-title { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; color: var(--text-secondary); }
+    .empty-sub { margin: 0; font-size: 11.5px; line-height: 1.45; }
+
+    /* ===================================================================== */
+    /* 5. TAB 1: OTOMATIS (HANDS-FREE)                                       */
+    /* ===================================================================== */
+    .auto-top {
+      flex-shrink: 0; padding: 10px 14px 8px; display: flex; flex-direction: column; gap: 8px;
+      border-bottom: 1px solid var(--border-soft); background: var(--bg-app);
+    }
+    .auto-status-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 12px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 9px;
+    }
+    .status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .state-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em;
+      background: var(--bg-subtle); color: var(--text-secondary);
+    }
+    .state-dot { width: 8px; height: 8px; border-radius: 999px; background: #94A3B8; }
+    .state-pill.listening { background: var(--emerald-soft); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .state-pill.listening .state-dot { background: #10B981; animation: blink 1.2s infinite; }
+    .state-pill.recording { background: var(--rose-soft); color: var(--rose-text); border: 1px solid var(--rose-border); }
+    .state-pill.recording .state-dot { background: #E11D48; animation: blink 0.6s infinite; }
+    .state-pill.translating { background: var(--accent-soft); color: var(--accent-text); border: 1px solid rgba(26, 115, 232, 0.3); }
+    .state-pill.translating .state-dot { background: #1A73E8; animation: blink 0.8s infinite; }
+    .state-pill.speaking { background: var(--indigo-soft); color: var(--indigo-text); border: 1px solid var(--indigo-border); }
+    .state-pill.speaking .state-dot { background: #6366F1; }
+    .state-pill.cooldown { background: var(--amber-soft); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .state-pill.cooldown .state-dot { background: #D97706; }
+
+    .provider-badge {
+      font-size: 10px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle);
+      padding: 3px 8px; border-radius: 999px; max-width: 170px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .vad-canvas-wrap {
+      width: 100%; height: 52px; border-radius: 13px; overflow: hidden;
+      background: var(--bg-subtle); border: 1px solid var(--border); position: relative;
+    }
+    .vad-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+    .auto-controls { display: flex; align-items: center; gap: 10px; }
+    .auto-main-btn {
+      flex: 1; padding: 13px 16px; border-radius: 16px; font-size: 13.5px; font-weight: 800; color: #FFFFFF;
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      box-shadow: 0 8px 18px -6px rgba(16, 185, 129, 0.55);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+    .auto-main-btn:active { transform: scale(0.97); }
+    .auto-main-btn.running {
+      background: linear-gradient(135deg, #BE123C 0%, #E11D48 100%);
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.55);
+      animation: pulseGlow 1.8s infinite;
+    }
+    .interim-box {
+      padding: 8px 11px; border-radius: 12px; background: var(--accent-soft);
+      color: var(--accent-text); font-size: 12px; font-weight: 600; line-height: 1.38;
+    }
+
+    .feed-item {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 7px;
+    }
+    .feed-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .feed-time { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+    .feed-src { margin: 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.38; }
+    .feed-dst-box { padding: 9px 11px; border-radius: 13px; background: var(--bg-subtle); border: 1px solid var(--border-soft); }
+    .feed-dst { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--text-primary); line-height: 1.35; }
+    .feed-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* ===================================================================== */
+    /* 6. TAB 2: MANUAL                                                      */
+    /* ===================================================================== */
+    .manual-dir-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+    .lang-select {
+      width: 100%; padding: 9px 10px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--bg-surface); font-size: 12.5px; font-weight: 700; outline: none;
+    }
+    .swap-btn {
+      width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft);
+      color: var(--accent-text); border: 1px solid rgba(26, 115, 232, 0.25);
+      display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800;
+    }
+    .swap-btn:active { transform: rotate(180deg); transition: transform 0.2s ease; }
+    .text-input {
+      width: 100%; min-height: 92px; padding: 12px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--bg-surface);
+      font-size: 14px; line-height: 1.42; resize: vertical; outline: none;
+    }
+    .text-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dual-btn {
+      padding: 16px 12px; border-radius: 18px; background: var(--bg-surface);
+      border: 2px solid var(--border); display: flex; flex-direction: column;
+      align-items: center; gap: 6px; box-shadow: var(--shadow-sm); transition: all 0.16s ease;
+    }
+    .dual-btn:active { transform: scale(0.97); }
+    .dual-btn.recording {
+      border-color: #E11D48; background: var(--rose-soft); color: var(--rose-text);
+      animation: pulseGlow 1.2s infinite;
+    }
+    .dual-flag { font-size: 24px; line-height: 1; }
+    .dual-label { font-size: 12.5px; font-weight: 800; }
+    .dual-sub { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .dual-btn.recording .dual-sub { color: var(--rose-text); }
+
+    /* ===================================================================== */
+    /* 7. TAB 3: KAMERA LIVE AR OCR                                          */
+    /* ===================================================================== */
+    .cam-top {
+      flex-shrink: 0; padding: 8px 14px; display: flex; flex-direction: column; gap: 7px;
+      background: var(--bg-app); border-bottom: 1px solid var(--border-soft);
+    }
+    .cam-stage {
+      position: relative; width: 100%; flex: 1; min-height: 220px; background: #0F172A;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    #camVideo, #camStaticImg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #camVideo.mirror { transform: scaleX(-1); }
+    #camOverlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .ar-box {
+      position: absolute; pointer-events: auto; background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid #38BDF8; color: #FFFFFF; border-radius: 7px; padding: 2px 5px;
+      font-size: 10px; font-weight: 700; line-height: 1.2; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); cursor: pointer;
+    }
+    .ar-box.active { background: rgba(26, 115, 232, 0.94); border-color: #FDE047; z-index: 5; }
+    .cam-scan-line {
+      position: absolute; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, #38BDF8, #34D399, transparent);
+      box-shadow: 0 0 12px #38BDF8; top: 0; animation: scanMove 2.2s linear infinite; pointer-events: none;
+    }
+    .cam-placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 10px; padding: 20px; text-align: center; color: #E2E8F0;
+      background: linear-gradient(160deg, #0F172A 0%, #1E293B 100%);
+    }
+    .cam-status-chip {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none;
+    }
+    .cam-pill {
+      pointer-events: auto; padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.72); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px);
+    }
+    .cam-toolbar {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 12px; background: var(--bg-surface);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .cam-shutter {
+      width: 48px; height: 48px; border-radius: 999px; border: 3px solid var(--accent);
+      padding: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .cam-shutter-inner { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(135deg, #1A73E8, #0EA5E9); }
+    .cam-shutter:active .cam-shutter-inner { transform: scale(0.9); }
+    .cam-drawer {
+      flex-shrink: 0; max-height: 155px; overflow-y: auto; padding: 8px 12px;
+      display: flex; flex-direction: column; gap: 6px; background: var(--bg-app);
+    }
+
+    /* ===================================================================== */
+    /* 8. TAB 4: FRASA & TAB 5: RIWAYAT                                      */
+    /* ===================================================================== */
+    .filter-top {
+      flex-shrink: 0; padding: 9px 14px 7px; display: flex; flex-direction: column; gap: 7px;
+      border-bottom: 1px solid var(--border-soft); background: var(--bg-app);
+    }
+    .chip-strip { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .filter-chip {
+      flex-shrink: 0; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--bg-surface); color: var(--text-secondary);
+      border: 1px solid var(--border); white-space: nowrap;
+    }
+    .filter-chip.active { background: var(--text-primary); color: var(--bg-surface); border-color: var(--text-primary); }
+    .phrase-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 7px;
+    }
+    .phrase-id { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--text-primary); }
+    .phrase-line {
+      padding: 7px 10px; border-radius: 12px; background: var(--bg-subtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .phrase-txt { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+
+    /* ===================================================================== */
+    /* 9. BOTTOM NAVIGATION BAR (6 TABS)                                     */
+    /* ===================================================================== */
+    .bottom-nav {
+      flex-shrink: 0; z-index: 20; background: var(--bg-surface-alpha);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 6px 1px; border-radius: 14px; color: var(--text-muted);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent-text); }
+    .nav-btn span { font-size: 9px; font-weight: 700; line-height: 1.1; }
+
+    /* ===================================================================== */
+    /* 10. TAB 6: JADWAL ITINERARY                                           */
+    /* ===================================================================== */
+    .itin-top {
+      flex-shrink: 0; padding: 9px 14px 6px; display: flex; flex-direction: column; gap: 7px;
+      border-bottom: 1px solid var(--border-soft); background: var(--bg-app);
+    }
+    .itin-subnav { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 1px; }
+    .itin-sub-btn {
+      flex-shrink: 0; padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--bg-surface); color: var(--text-secondary);
+      border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease;
+    }
+    .itin-sub-btn.active { background: var(--text-primary); color: var(--bg-surface); border-color: var(--text-primary); }
+    .date-strip { display: flex; align-items: stretch; gap: 6px; overflow-x: auto; padding: 2px 0 3px; }
+    .date-chip {
+      flex-shrink: 0; min-width: 54px; padding: 7px 8px; border-radius: 15px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      color: var(--text-secondary); position: relative; transition: all 0.16s ease;
+    }
+    .date-chip.active {
+      background: linear-gradient(135deg, #1A73E8 0%, #0EA5E9 100%);
+      border-color: #1A73E8; color: #FFFFFF;
+      box-shadow: 0 4px 12px -3px rgba(26, 115, 232, 0.45);
+    }
+    .date-chip-day { font-size: 9px; font-weight: 700; text-transform: uppercase; opacity: 0.8; }
+    .date-chip-num { font-size: 14px; font-weight: 800; line-height: 1.1; }
+    .date-chip-city { font-size: 8.5px; font-weight: 700; opacity: 0.82; max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .date-today-dot { position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 999px; background: #10B981; }
+    .date-chip.active .date-today-dot { background: #FCD34D; }
+
+    .itin-scroll {
+      flex: 1; overflow-y: auto; padding: 10px 14px 16px;
+      display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    }
+    .itin-hero {
+      border-radius: 22px; padding: 14px; color: #FFFFFF;
+      background: linear-gradient(135deg, #1E3A8A 0%, #1A73E8 58%, #0EA5E9 100%);
+      box-shadow: 0 10px 24px -10px rgba(26, 115, 232, 0.55);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .itin-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .itin-hero-date { font-size: 10.5px; font-weight: 700; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.04em; }
+    .itin-hero-title { margin: 2px 0 0; font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .itin-hero-sub { margin: 0; font-size: 11px; line-height: 1.38; opacity: 0.92; }
+    .itin-hero-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF;
+    }
+    .hero-pill.group { background: rgba(251, 191, 36, 0.26); border-color: rgba(253, 224, 71, 0.55); color: #FEF9C3; }
+    .hero-hotel-btn {
+      align-self: flex-start; padding: 5px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF; font-size: 10.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .itin-alert {
+      padding: 10px 12px; border-radius: 16px; font-size: 11px; line-height: 1.42;
+      background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber-text);
+    }
+    .itin-alert.info { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-text); }
+    .itin-alert.warn { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose-text); }
+    .itin-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 2px; font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .badge-pasti {
+      display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+      font-size: 9px; font-weight: 800; background: var(--emerald-soft); border: 1px solid var(--emerald-border);
+      color: var(--emerald-text); text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .badge-est {
+      display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+      font-size: 9px; font-weight: 700; background: var(--bg-subtle); color: var(--text-muted);
+    }
+    .badge-group {
+      display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+      font-size: 9px; font-weight: 800; background: var(--amber-soft);
+      border: 1px solid var(--amber-border); color: var(--amber-text);
+    }
+    .itin-timeline { display: flex; flex-direction: column; gap: 8px; }
+    .tl-item { display: grid; grid-template-columns: 74px 12px 1fr; gap: 8px; align-items: stretch; }
+    .tl-time-col { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; padding-top: 10px; text-align: right; }
+    .tl-time { font-size: 11px; font-weight: 800; color: var(--text-primary); line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .tl-rail { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .tl-dot {
+      width: 10px; height: 10px; border-radius: 999px; margin-top: 12px; flex-shrink: 0;
+      background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); z-index: 2;
+    }
+    .tl-dot.flight { background: #1A73E8; box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.22); }
+    .tl-dot.train { background: #0D9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.22); }
+    .tl-dot.food { background: #D97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22); }
+    .tl-dot.hotel { background: #6366F1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22); }
+    .tl-dot.spot { background: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22); }
+    .tl-dot.transit { background: #64748B; box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.2); }
+    .tl-dot.pack { background: #E11D48; box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2); }
+    .tl-line { flex: 1; width: 2px; background: var(--border); margin-top: 4px; border-radius: 999px; }
+    .tl-item:last-child .tl-line { display: none; }
+    .tl-card {
+      padding: 10px 12px; border-radius: 16px; background: var(--bg-surface);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .tl-card.pasti { border-color: var(--emerald-border); background: linear-gradient(180deg, var(--emerald-soft) 0%, var(--bg-surface) 60%); }
+    .tl-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .tl-title { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--text-primary); line-height: 1.32; }
+    .tl-note { margin: 0; font-size: 11px; color: var(--text-secondary); line-height: 1.4; }
+    .cn-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+    .cn-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 10px;
+      background: var(--teal-soft); border: 1px solid var(--teal-border);
+      color: var(--teal-text); font-size: 10.5px; font-weight: 700;
+    }
+    .cn-pill button { font-size: 10px; font-weight: 800; color: var(--teal-text); padding: 1px 4px; border-radius: 6px; }
+    .cn-pill button:hover { background: rgba(13, 148, 136, 0.14); }
+    .itin-nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 4px; }
+    .itin-ref-card {
+      padding: 13px; border-radius: 20px; background: var(--bg-surface);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .itin-city-head { margin: 6px 2px 0; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-text); }
+    .itin-kv { font-size: 11px; line-height: 1.42; color: var(--text-secondary); margin: 0; }
+    .itin-kv strong { color: var(--text-primary); }
+    .itin-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-surface); }
+    .itin-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    .itin-table th {
+      text-align: left; padding: 8px 9px; background: var(--bg-subtle);
+      color: var(--text-secondary); font-weight: 800; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .itin-table td {
+      padding: 8px 9px; border-bottom: 1px solid var(--border-soft);
+      color: var(--text-secondary); vertical-align: top; line-height: 1.35;
+    }
+    .itin-table tr:last-child td { border-bottom: 0; }
+    .itin-table tr.clickable-row { cursor: pointer; }
+    .itin-table tr.clickable-row:hover td { background: var(--accent-soft); }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 15px;
+      background: var(--bg-surface); border: 1px solid var(--border); cursor: pointer;
+    }
+    .check-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 1px; accent-color: #1A73E8; flex-shrink: 0; }
+    .check-row.done .check-title { text-decoration: line-through; opacity: 0.6; }
+    .check-title { margin: 0; font-size: 12px; font-weight: 700; color: var(--text-primary); line-height: 1.32; }
+    .check-sub { margin: 2px 0 0; font-size: 10.5px; color: var(--text-muted); line-height: 1.36; }
+
+    /* ===================================================================== */
+    /* 11. BOTTOM SHEET PENGATURAN, MODAL & TOAST                            */
+    /* ===================================================================== */
+    .sheet-backdrop {
+      position: absolute; inset: 0; z-index: 40; background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px); display: flex; align-items: flex-end; justify-content: center;
+    }
+    .sheet-panel {
+      width: 100%; max-height: 88%; background: var(--bg-app);
+      border-radius: 26px 26px 0 0; border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-lg); display: flex; flex-direction: column;
+      overflow: hidden; animation: slideUp 0.22s ease;
+    }
+    .sheet-header {
+      flex-shrink: 0; padding: 12px 16px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid var(--border); background: var(--bg-surface);
+    }
+    .sheet-title { margin: 0; font-size: 15px; font-weight: 800; }
+    .sheet-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .set-group {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .set-head { margin: 0; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-text); }
+    .set-label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+    .set-input, .set-select {
+      width: 100%; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-app); font-size: 12.5px; outline: none;
+    }
+    .set-input:focus, .set-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
+    .toggle-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: #1A73E8; }
+    .range-row { display: flex; flex-direction: column; gap: 4px; }
+    .range-head { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+    input[type="range"] { width: 100%; accent-color: #1A73E8; }
+    .tts-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 12px; background: var(--bg-subtle); font-size: 11.5px;
+    }
+
+    .modal-backdrop {
+      position: absolute; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.56);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-card {
+      width: 100%; max-width: 340px; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .toast {
+      position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 70;
+      background: rgba(15, 23, 42, 0.94); color: #FFFFFF; padding: 9px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; max-width: calc(100% - 28px); text-align: center;
+      box-shadow: var(--shadow-md); pointer-events: none; opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); } 50% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); } }
+    @keyframes scanMove { 0% { top: 4%; } 100% { top: 96%; } }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER ATAS -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 000 18M12 3a14.5 14.5 0 010 18" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="brand-title truncate">THI goes to CHN</h1>
+          <div class="brand-sub-row">
+            <span id="netStatusDot" class="net-dot" title="Status Koneksi Internet"></span>
+            <p class="brand-sub truncate">ID ↔ VI · ID ↔ ZH · AR · Jadwal</p>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnInstallPwa" type="button" class="icon-btn hidden" title="Pasang Aplikasi ke Layar Utama" aria-label="Pasang Aplikasi">
+          <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v1a2 2 0 002 2h12a2 2 0 002-2v-1" />
+          </svg>
+        </button>
+        <button id="btnTheme" type="button" class="icon-btn" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
+          <svg id="iconMoon" class="ico" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+          </svg>
+          <svg id="iconSun" class="ico hidden" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36l-1.42 1.42M7.05 16.95l-1.42 1.42m12.73 0l-1.42-1.42M7.05 7.05L5.63 5.63M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+        <button id="btnOpenSettings" type="button" class="icon-btn" title="Pengaturan AI & Suara" aria-label="Pengaturan">
+          <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- KONTEN UTAMA (6 TABS) -->
+    <main class="main-area">
+      <!-- TAB 1: OTOMATIS -->
+      <section id="viewAuto" class="tab-view">
+        <div class="auto-top">
+          <div class="pair-bar">
+            <button type="button" class="pair-chip active" data-pair="id-vi">🇮🇩 ID ↔ 🇻🇳 VI</button>
+            <button type="button" class="pair-chip" data-pair="id-zh">🇮🇩 ID ↔ 🇨🇳 ZH</button>
+          </div>
+          <div class="auto-status-card">
+            <div class="status-row">
+              <span id="autoStatePill" class="state-pill">
+                <span class="state-dot"></span>
+                <span id="autoStateText">SIAP</span>
+              </span>
+              <span id="activeProviderBadge" class="provider-badge">Gemini</span>
+            </div>
+            <div class="vad-canvas-wrap">
+              <canvas id="vadCanvas"></canvas>
+            </div>
+            <div id="interimBox" class="interim-box hidden"></div>
+            <div class="auto-controls">
+              <button id="btnAutoToggle" type="button" class="auto-main-btn">
+                <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                </svg>
+                <span id="btnAutoToggleLabel">Mulai Otomatis</span>
+              </button>
+              <button id="btnSkipSpeak" type="button" class="ghost-btn hidden" title="Hentikan suara terjemahan">Lewati</button>
+            </div>
+          </div>
+        </div>
+        <div id="sessionFeed" class="scroll-list no-scrollbar"></div>
+      </section>
+
+      <!-- TAB 2: MANUAL -->
+      <section id="viewManual" class="tab-view hidden">
+        <div class="scroll-list no-scrollbar">
+          <div class="pair-bar">
+            <button type="button" class="pair-chip active" data-pair="id-vi">🇮🇩 ID ↔ 🇻🇳 VI</button>
+            <button type="button" class="pair-chip" data-pair="id-zh">🇮🇩 ID ↔ 🇨🇳 ZH</button>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+            <p class="set-head" style="margin:0;">Percakapan Dua Arah (Ketuk & Bicara)</p>
+            <div class="dual-panel">
+              <button id="btnDualA" type="button" class="dual-btn">
+                <span id="dualFlagA" class="dual-flag">🇮🇩</span>
+                <span id="dualLabelA" class="dual-label">Indonesia</span>
+                <span id="dualSubA" class="dual-sub">Ketuk untuk bicara</span>
+              </button>
+              <button id="btnDualB" type="button" class="dual-btn">
+                <span id="dualFlagB" class="dual-flag">🇻🇳</span>
+                <span id="dualLabelB" class="dual-label">Tiếng Việt</span>
+                <span id="dualSubB" class="dual-sub">Ketuk untuk bicara</span>
+              </button>
+            </div>
+            <p class="tl-note" style="text-align:center;">Direkam ke WAV 16 kHz agar kompatibel penuh di China tanpa Google Speech.</p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+            <p class="set-head" style="margin:0;">Terjemahkan Teks</p>
+            <div class="manual-dir-row">
+              <select id="selManualSrc" class="lang-select" aria-label="Bahasa Sumber">
+                <option value="id">🇮🇩 Indonesia</option>
+                <option value="vi">🇻🇳 Tiếng Việt</option>
+                <option value="zh">🇨🇳 Mandarin</option>
+              </select>
+              <button id="btnSwapManual" type="button" class="swap-btn" title="Tukar Arah">⇄</button>
+              <select id="selManualDst" class="lang-select" aria-label="Bahasa Tujuan">
+                <option value="vi">🇻🇳 Tiếng Việt</option>
+                <option value="id">🇮🇩 Indonesia</option>
+                <option value="zh">🇨🇳 Mandarin</option>
+              </select>
+            </div>
+            <textarea id="manualInput" class="text-input" placeholder="Ketik kalimat untuk diterjemahkan..."></textarea>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+              <button id="btnManualTranslate" type="button" class="primary-btn">Terjemahkan</button>
+              <button id="btnManualClear" type="button" class="ghost-btn">Hapus</button>
+            </div>
+          </div>
+          <div id="manualResultCard" class="card hidden" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KAMERA LIVE AR -->
+      <section id="viewCamera" class="tab-view hidden">
+        <div class="cam-top">
+          <div class="pair-bar">
+            <button type="button" class="pair-chip active" data-pair="id-vi">🇮🇩 ID ↔ 🇻🇳 VI</button>
+            <button type="button" class="pair-chip" data-pair="id-zh">🇮🇩 ID ↔ 🇨🇳 ZH</button>
+          </div>
+        </div>
+        <div id="camStage" class="cam-stage">
+          <video id="camVideo" autoplay playsinline muted></video>
+          <img id="camStaticImg" class="hidden" alt="Foto yang dipindai" />
+          <div id="camOverlay"></div>
+          <div id="camScanLine" class="cam-scan-line hidden"></div>
+          <div id="camPlaceholder" class="cam-placeholder">
+            <svg style="width:38px;height:38px;opacity:0.8;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+              <circle cx="12" cy="13" r="3.2" />
+            </svg>
+            <p id="camPlaceholderText" style="margin:0;font-size:12.5px;line-height:1.45;">Kamera belum aktif atau izin kamera belum diberikan. Anda tetap bisa memilih foto dari galeri.</p>
+            <button type="button" id="btnCamPickFallback" class="primary-btn">Pilih Foto dari Galeri</button>
+          </div>
+          <div class="cam-status-chip">
+            <span id="camStatusText" class="cam-pill">Siap memindai</span>
+            <button type="button" id="btnCamAutoMode" class="cam-pill">MANUAL</button>
+          </div>
+        </div>
+        <div class="cam-toolbar">
+          <button type="button" id="btnCamGallery" class="sm-btn" title="Pilih Foto Galeri">Galeri</button>
+          <button type="button" id="btnCamFreeze" class="sm-btn" title="Bekukan / Lanjutkan Frame">Bekukan</button>
+          <button type="button" id="btnCamShutter" class="cam-shutter" title="Pindai Sekarang" aria-label="Pindai Kamera">
+            <span class="cam-shutter-inner"></span>
+          </button>
+          <button type="button" id="btnCamFlip" class="sm-btn" title="Ganti Kamera Depan/Belakang">Flip</button>
+          <button type="button" id="btnCamTorch" class="sm-btn" title="Lampu Flash">Flash</button>
+          <input id="camFileInput" type="file" accept="image/*" class="hidden" />
+        </div>
+        <div id="camResultsDrawer" class="cam-drawer no-scrollbar"></div>
+      </section>
+
+      <!-- TAB 4: FRASA CEPAT -->
+      <section id="viewPhrases" class="tab-view hidden">
+        <div class="filter-top">
+          <div class="search-wrap">
+            <svg class="ico-sm search-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input id="phraseSearch" class="search-input" type="text" placeholder="Cari frasa wisata, makanan, atau Mandarin..." />
+          </div>
+          <div id="phraseCategories" class="chip-strip no-scrollbar"></div>
+        </div>
+        <div id="phraseList" class="scroll-list no-scrollbar"></div>
+      </section>
+
+      <!-- TAB 5: RIWAYAT -->
+      <section id="viewHistory" class="tab-view hidden">
+        <div class="filter-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <div class="search-wrap" style="flex:1;">
+              <svg class="ico-sm search-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              <input id="historySearch" class="search-input" type="text" placeholder="Cari riwayat terjemahan..." />
+            </div>
+            <button id="btnClearHistory" type="button" class="sm-btn danger">Hapus</button>
+          </div>
+          <div id="historyFilters" class="chip-strip no-scrollbar">
+            <button type="button" class="filter-chip active" data-hfilter="ALL">Semua</button>
+            <button type="button" class="filter-chip" data-hfilter="FAV">⭐ Favorit</button>
+            <button type="button" class="filter-chip" data-hfilter="id">🇮🇩 ID</button>
+            <button type="button" class="filter-chip" data-hfilter="vi">🇻🇳 VI</button>
+            <button type="button" class="filter-chip" data-hfilter="zh">🇨🇳 ZH</button>
+          </div>
+        </div>
+        <div id="historyList" class="scroll-list no-scrollbar"></div>
+      </section>
+
+      <!-- TAB 6: JADWAL ITINERARY -->
+      <section id="viewItinerary" class="tab-view hidden">
+        <div class="itin-top">
+          <div class="itin-subnav no-scrollbar">
+            <button type="button" data-isub="daily" class="itin-sub-btn active">Per Tanggal</button>
+            <button type="button" data-isub="recap" class="itin-sub-btn">Rekap 12 Hari</button>
+            <button type="button" data-isub="hotels" class="itin-sub-btn">Hotel</button>
+            <button type="button" data-isub="places" class="itin-sub-btn">Peta CN</button>
+            <button type="button" data-isub="food" class="itin-sub-btn">Makan & Jajan</button>
+            <button type="button" data-isub="checklist" class="itin-sub-btn">Checklist</button>
+          </div>
+          <div id="itinDateStrip" class="date-strip no-scrollbar"></div>
+          <div id="itinSearchWrap" class="search-wrap hidden">
+            <svg class="ico-sm search-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input id="itinSearchInput" class="search-input" type="text" placeholder="Cari tempat Mandarin, pinyin, atau makanan..." />
+          </div>
+        </div>
+        <div id="itinContent" class="itin-scroll no-scrollbar"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (6 TABS) -->
+    <nav class="bottom-nav">
+      <button type="button" data-tab="auto" class="nav-btn active">
+        <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+        <span>Otomatis</span>
+      </button>
+      <button type="button" data-tab="manual" class="nav-btn">
+        <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+        <span>Manual</span>
+      </button>
+      <button type="button" data-tab="camera" class="nav-btn">
+        <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><circle cx="12" cy="13" r="3"/></svg>
+        <span>Kamera</span>
+      </button>
+      <button type="button" data-tab="phrases" class="nav-btn">
+        <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+        <span>Frasa</span>
+      </button>
+      <button type="button" data-tab="history" class="nav-btn">
+        <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Riwayat</span>
+      </button>
+      <button type="button" data-tab="itinerary" class="nav-btn">
+        <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+        <span>Jadwal</span>
+      </button>
+    </nav>
+
+    <!-- BOTTOM SHEET PENGATURAN -->
+    <div id="settingsSheet" class="sheet-backdrop hidden">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <h2 class="sheet-title">Pengaturan AI & Suara</h2>
+          <button id="btnCloseSettings" type="button" class="sm-btn">Tutup</button>
+        </div>
+        <div class="sheet-body no-scrollbar">
+          <div class="set-group">
+            <p class="set-head">Provider AI (BYOK Lokal)</p>
+            <label class="set-label">
+              Pilih Penyedia AI
+              <select id="selProvider" class="set-select">
+                <option value="gemini">Google Gemini (Otomatis di Preview / Roaming)</option>
+                <option value="zhipu">Zhipu AI BigModel — Ramah China (Gratis)</option>
+                <option value="siliconflow">SiliconFlow China — SenseVoice ASR</option>
+                <option value="qwen">Alibaba Qwen / DashScope (China)</option>
+                <option value="deepseek">DeepSeek (Teks Saja, China)</option>
+                <option value="openrouter">OpenRouter (Multi-Model / :free)</option>
+                <option value="custom">Endpoint Kustom / Proxy (OpenAI-Compatible)</option>
+              </select>
+            </label>
+            <p id="providerHint" class="tl-note"></p>
+            <label class="set-label">
+              API Key (tersimpan lokal per provider)
+              <input id="inputApiKey" type="password" class="set-input" placeholder="Kosongkan untuk Gemini Preview..." autocomplete="off" />
+            </label>
+            <div id="customEndpointFields" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+              <label class="set-label">
+                Base URL (OpenAI-Compatible)
+                <input id="inputCustomUrl" type="url" class="set-input" placeholder="https://api.example.com/v1" />
+              </label>
+              <label class="set-label">
+                Model Teks
+                <input id="inputCustomTextModel" type="text" class="set-input" placeholder="nama-model-teks" />
+              </label>
+              <label class="set-label">
+                Model Vision / Kamera
+                <input id="inputCustomVisionModel" type="text" class="set-input" placeholder="nama-model-vision" />
+              </label>
+              <label class="set-label">
+                Model ASR / Suara
+                <input id="inputCustomAsrModel" type="text" class="set-input" placeholder="nama-model-asr (opsional)" />
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button id="btnSaveProvider" type="button" class="primary-btn">Simpan Provider</button>
+              <button id="btnTestProvider" type="button" class="ghost-btn">Tes Koneksi AI</button>
+            </div>
+            <div id="providerTestResult" class="itin-alert info hidden"></div>
+          </div>
+
+          <div class="set-group">
+            <p class="set-head">Suara & Otomatisasi</p>
+            <label class="toggle-row">
+              <span>Putar suara terjemahan otomatis</span>
+              <input id="toggleAutoSpeak" type="checkbox" checked />
+            </label>
+            <label class="toggle-row">
+              <span>Jaga layar tetap menyala (Wake Lock)</span>
+              <input id="toggleWakeLock" type="checkbox" checked />
+            </label>
+            <label class="set-label">
+              Mesin Pengenalan Suara (Mode Otomatis)
+              <select id="selEngine" class="set-select">
+                <option value="ai_audio">AI Audio Otomatis (VAD + WAV 16 kHz, Aman di China)</option>
+                <option value="web_speech">Web Speech Cepat (Browser Chrome)</option>
+              </select>
+            </label>
+            <label class="set-label">
+              Kecepatan Suara TTS
+              <select id="selSpeechRate" class="set-select">
+                <option value="0.75">0.75x (Lebih Pelan)</option>
+                <option value="1.0" selected>1.0x (Normal)</option>
+                <option value="1.25">1.25x (Cepat)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="set-group">
+            <p class="set-head">Kalibrasi Mikrofon (VAD)</p>
+            <div class="range-row">
+              <div class="range-head">
+                <span>Sensitivitas Ambang Suara</span>
+                <span id="valVadThreshold">0.030</span>
+              </div>
+              <input id="rangeVadThreshold" type="range" min="0.01" max="0.12" step="0.005" value="0.03" />
+            </div>
+            <div class="range-row">
+              <div class="range-head">
+                <span>Jeda Hening Sebelum Terjemahkan</span>
+                <span id="valSilenceMs">1100 ms</span>
+              </div>
+              <input id="rangeSilenceMs" type="range" min="600" max="2500" step="100" value="1100" />
+            </div>
+            <div class="range-row">
+              <div class="range-head">
+                <span>Jeda Anti-Gema Setelah TTS</span>
+                <span id="valCooldownMs">650 ms</span>
+              </div>
+              <input id="rangeCooldownMs" type="range" min="200" max="1800" step="50" value="650" />
+            </div>
+          </div>
+
+          <div class="set-group">
+            <p class="set-head">Diagnostik Suara Offline (TTS)</p>
+            <p class="tl-note">Pastikan paket suara ID, VI, dan ZH sudah terunduh di pengaturan Text-to-Speech ponsel Android Anda.</p>
+            <div id="ttsDiagList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <div class="set-group">
+            <p class="set-head">Aplikasi Android / PWA (GitHub & PWABuilder)</p>
+            <p id="pwaStatusText" class="tl-note">Memeriksa dukungan offline Service Worker...</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button id="btnPwaInstallSet" type="button" class="primary-btn" disabled>Pasang App</button>
+              <button id="btnPwaUpdate" type="button" class="ghost-btn">Perbarui Cache</button>
+            </div>
+            <p class="tl-note" style="margin-top:2px;">Unduh 3 ikon PNG siap unggah ke root repositori GitHub untuk syarat PWABuilder:</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <button id="btnDlIcon192" type="button" class="sm-btn primary">icon-192.png</button>
+              <button id="btnDlIcon512" type="button" class="sm-btn primary">icon-512.png</button>
+              <button id="btnDlIconMask" type="button" class="sm-btn primary">maskable-512</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI -->
+    <div id="confirmModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3 id="confirmTitle" style="margin:0;font-size:15px;font-weight:800;">Konfirmasi</h3>
+        <p id="confirmMessage" style="margin:0;font-size:12.5px;color:var(--text-secondary);line-height:1.45;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+          <button id="btnConfirmCancel" type="button" class="ghost-btn">Batal</button>
+          <button id="btnConfirmOk" type="button" class="sm-btn danger" style="padding:11px;font-size:12.5px;">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const LANG_META = {
+      id: { code: 'id', bcp47: 'id-ID', name: 'Indonesia', short: 'ID', flag: '🇮🇩' },
+      vi: { code: 'vi', bcp47: 'vi-VN', name: 'Tiếng Việt', short: 'VI', flag: '🇻🇳' },
+      zh: { code: 'zh', bcp47: 'zh-CN', name: 'Mandarin', short: 'ZH', flag: '🇨🇳' },
+    };
+
+    const TTS_SAMPLES = {
+      id: 'Halo, selamat datang di China.',
+      vi: 'Xin chào, rất vui được gặp bạn.',
+      zh: '你好，欢迎来到中国。',
+    };
+
+    const PROVIDERS = {
+      gemini: {
+        name: 'Google Gemini', baseUrl: '', textModel: 'gemini-3-flash-preview',
+        visionModel: 'gemini-3-flash-preview', asrModel: 'gemini-3-flash-preview',
+        supportsVision: true, supportsAudio: true,
+        hint: 'Berjalan otomatis di mode Preview atau di luar China (roaming/VPN SG/TW/JP). Tidak dapat diakses langsung dari Wi-Fi China Daratan & Hong Kong.',
+      },
+      zhipu: {
+        name: 'Zhipu AI (BigModel)', baseUrl: 'https://open.bigmodel.cn/api/paas/v4',
+        textModel: 'glm-4.7-flash', visionModel: 'glm-4.6v-flash', asrModel: 'glm-asr-2512',
+        supportsVision: true, supportsAudio: true,
+        hint: 'Rekomendasi utama di China tanpa VPN. Daftar gratis di open.bigmodel.cn.',
+      },
+      siliconflow: {
+        name: 'SiliconFlow China', baseUrl: 'https://api.siliconflow.cn/v1',
+        textModel: 'Qwen/Qwen2.5-7B-Instruct', visionModel: 'Qwen/Qwen2.5-VL-72B-Instruct',
+        asrModel: 'FunAudioLLM/SenseVoiceSmall', supportsVision: true, supportsAudio: true,
+        hint: 'Cepat di China Daratan dan mendukung ASR SenseVoiceSmall. Daftar di cloud.siliconflow.cn.',
+      },
+      qwen: {
+        name: 'Alibaba Qwen', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+        textModel: 'qwen-plus', visionModel: 'qwen-vl-plus', asrModel: '',
+        supportsVision: true, supportsAudio: false,
+        hint: 'Endpoint DashScope China untuk teks & kamera AR. Untuk suara otomatis gunakan Zhipu atau SiliconFlow.',
+      },
+      deepseek: {
+        name: 'DeepSeek', baseUrl: 'https://api.deepseek.com', textModel: 'deepseek-chat',
+        visionModel: '', asrModel: '', supportsVision: false, supportsAudio: false,
+        hint: 'Sangat cepat di China untuk terjemahan teks saja (belum mendukung kamera/audio langsung).',
+      },
+      openrouter: {
+        name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1',
+        textModel: 'openrouter/free', visionModel: 'openrouter/free', asrModel: '',
+        supportsVision: true, supportsAudio: false,
+        hint: 'Cadangan multi-model (:free). Umumnya terjangkau namun latensi lebih tinggi di China.',
+      },
+      custom: {
+        name: 'Endpoint Kustom', baseUrl: '', textModel: '', visionModel: '', asrModel: '',
+        supportsVision: true, supportsAudio: true,
+        hint: 'Gunakan server proxy OpenAI-compatible milik Anda sendiri.',
+      },
+    };
+
+    const STORAGE_SETTINGS = 'suaraTerjemah_settings_v3';
+    const STORAGE_HISTORY = 'suaraTerjemah_history_v3';
+    const STORAGE_ITIN_CHECK = 'thiChn_itin_checks_v1';
+
+    const PHRASE_CATS = [
+      { id: 'all', label: 'Semua' }, { id: 'salam', label: 'Salam' },
+      { id: 'wisata', label: 'Wisata' }, { id: 'china', label: 'Di China' },
+      { id: 'makanan', label: 'Makanan' }, { id: 'arah', label: 'Arah' },
+      { id: 'belanja', label: 'Belanja' }, { id: 'darurat', label: 'Darurat' },
+    ];
+
+    const PHRASES = [
+      { cat: 'salam', id: 'Halo / Hai', vi: 'Xin chào', viRead: 'Sin cao', zh: '你好', py: 'Nǐ hǎo' },
+      { cat: 'salam', id: 'Terima kasih banyak', vi: 'Cảm ơn nhiều', viRead: 'Kam on nyiu', zh: '非常谢谢', py: 'Fēicháng xièxie' },
+      { cat: 'salam', id: 'Sama-sama', vi: 'Không có gì', viRead: 'Khong ko zi', zh: '不客气', py: 'Bú kèqi' },
+      { cat: 'salam', id: 'Permisi / Maaf', vi: 'Xin lỗi', viRead: 'Sin loy', zh: '不好意思', py: 'Bù hǎoyìsi' },
+      { cat: 'salam', id: 'Selamat pagi', vi: 'Chào buổi sáng', viRead: 'Cao buoy sang', zh: '早上好', py: 'Zǎoshang hǎo' },
+      { cat: 'salam', id: 'Saya tidak mengerti', vi: 'Tôi không hiểu', viRead: 'Toy khong hiu', zh: '我听不懂', py: 'Wǒ tīng bù dǒng' },
+      { cat: 'wisata', id: 'Di mana loket tiket?', vi: 'Quầy bán vé ở đâu?', viRead: 'Kway ban ve o dau?', zh: '售票处在哪里？', py: 'Shòupiàochù zài nǎlǐ?' },
+      { cat: 'wisata', id: 'Berapa harga tiket masuk?', vi: 'Vé vào cửa bao nhiêu tiền?', viRead: 'Ve vao kua bao nyiu tien?', zh: '门票多少钱？', py: 'Ménpiào duōshao qián?' },
+      { cat: 'wisata', id: 'Bisa tolong fotokan kami?', vi: 'Bạn chụp ảnh giúp chúng tôi được không?', viRead: 'Ban cup any zup cung toy duok khong?', zh: '可以帮我们拍张照吗？', py: 'Kěyǐ bāng wǒmen pāi zhāng zhào ma?' },
+      { cat: 'wisata', id: 'Jam berapa tempat ini buka dan tutup?', vi: 'Nơi này mở cửa và đóng cửa lúc mấy giờ?', viRead: 'Noy nay mo kua va dong kua luk mey zo?', zh: '这里几点开门和关门？', py: 'Zhèlǐ jǐ diǎn kāimén hé guānmén?' },
+      { cat: 'wisata', id: 'Boleh mengambil foto di sini?', vi: 'Ở đây có được chụp ảnh không?', viRead: 'O day ko duok cup any khong?', zh: '这里可以拍照吗？', py: 'Zhèlǐ kěyǐ pāizhào ma?' },
+      { cat: 'wisata', id: 'Ada rekomendasi tempat wisata terkenal?', vi: 'Bạn có thể giới thiệu địa điểm tham quan nổi tiếng không?', viRead: 'Ban ko te zoy tiu dia diem tam kwan noy tieng khong?', zh: '有什么推荐的景点吗？', py: 'Yǒu shénme tuījiàn de jǐngdiǎn ma?' },
+      { cat: 'wisata', id: 'Saya mau check-in hotel', vi: 'Tôi muốn nhận phòng khách sạn', viRead: 'Toy muon nyan fong khak san', zh: '我要办理入住', py: 'Wǒ yào bànlǐ rùzhù' },
+      { cat: 'wisata', id: 'Boleh titip koper di sini?', vi: 'Tôi có thể gửi hành lý ở đây không?', viRead: 'Toy ko te guy hany li o day khong?', zh: '这里可以寄存行李吗？', py: 'Zhèlǐ kěyǐ jìcún xíngli ma?' },
+      { cat: 'china', id: 'Bisa bayar pakai Alipay?', vi: 'Có thể trả bằng Alipay không?', viRead: 'Ko te tra bang Alipay khong?', zh: '可以用支付宝吗？', py: 'Kěyǐ yòng Zhīfùbǎo ma?' },
+      { cat: 'china', id: 'Bisa bayar pakai WeChat Pay?', vi: 'Có thể trả bằng WeChat Pay không?', viRead: 'Ko te tra bang WeChat Pay khong?', zh: '可以用微信支付吗？', py: 'Kěyǐ yòng Wēixìn zhīfù ma?' },
+      { cat: 'china', id: 'Di mana stasiun metro terdekat?', vi: 'Ga tàu điện ngầm gần nhất ở đâu?', viRead: 'Ga tau dien ngam gan nyat o dau?', zh: '最近的地铁站在哪里？', py: 'Zuìjìn de dìtiězhàn zài nǎlǐ?' },
+      { cat: 'china', id: 'Tolong antar ke stasiun kereta cepat', vi: 'Làm ơn đưa đến ga tàu cao tốc', viRead: 'Lam on dua den ga tau kao tok', zh: '请带我去高铁站', py: 'Qǐng dài wǒ qù gāotiězhàn' },
+      { cat: 'china', id: 'Apa kata sandi Wi-Fi?', vi: 'Mật khẩu Wi-Fi là gì?', viRead: 'Mat khau Wi-Fi la zi?', zh: 'Wi-Fi密码是多少？', py: 'Wi-Fi mìmǎ shì duōshao?' },
+      { cat: 'china', id: 'Pindai kode QR ini', vi: 'Quét mã QR này', viRead: 'Kwet ma QR nay', zh: '扫这个二维码', py: 'Sǎo zhège èrwéimǎ' },
+      { cat: 'china', id: 'Saya tidak punya nomor HP China', vi: 'Tôi không có số điện thoại Trung Quốc', viRead: 'Toy khong ko so dien twai Trung Kwok', zh: '我没有中国手机号', py: 'Wǒ méiyǒu Zhōngguó shǒujī hào' },
+      { cat: 'china', id: 'Kami satu rombongan 11 orang', vi: 'Nhóm chúng tôi có 11 người', viRead: 'Nyom cung toy ko muoy mot nguoy', zh: '我们一共十一个人', py: 'Wǒmen yígòng shíyī gè rén' },
+      { cat: 'makanan', id: 'Jangan terlalu pedas / tidak pedas', vi: 'Không cay', viRead: 'Khong kay', zh: '不要辣', py: 'Búyào là' },
+      { cat: 'makanan', id: 'Minta menu', vi: 'Cho tôi xem thực đơn', viRead: 'Co toy sem tuk don', zh: '请给我菜单', py: 'Qǐng gěi wǒ càidān' },
+      { cat: 'makanan', id: 'Saya tidak makan daging babi', vi: 'Tôi không ăn thịt heo', viRead: 'Toy khong an tit heo', zh: '我不吃猪肉', py: 'Wǒ bù chī zhūròu' },
+      { cat: 'makanan', id: 'Air hangat saja', vi: 'Cho tôi nước ấm', viRead: 'Co toy nuok am', zh: '请给我温水', py: 'Qǐng gěi wǒ wēnshuǐ' },
+      { cat: 'makanan', id: 'Minta tagihan (bill)', vi: 'Tính tiền giúp tôi', viRead: 'Tiny tien zup toy', zh: '买单', py: 'Mǎidān' },
+      { cat: 'makanan', id: 'Enak sekali!', vi: 'Ngon quá!', viRead: 'Ngon kwa!', zh: '太好吃了！', py: 'Tài hǎochī le!' },
+      { cat: 'arah', id: 'Di mana toilet?', vi: 'Nhà vệ sinh ở đâu?', viRead: 'Nya ve siny o dau?', zh: '洗手间在哪里？', py: 'Xǐshǒujiān zài nǎlǐ?' },
+      { cat: 'arah', id: 'Tolong antar ke alamat ini', vi: 'Làm ơn đưa tôi đến địa chỉ này', viRead: 'Lam on dua toy den dia ci nay', zh: '请带我去这个地址', py: 'Qǐng dài wǒ qù zhège dìzhǐ' },
+      { cat: 'arah', id: 'Berhenti di sini', vi: 'Dừng ở đây', viRead: 'Zung o day', zh: '在这里停', py: 'Zài zhèlǐ tíng' },
+      { cat: 'arah', id: 'Belok kiri / Belok kanan', vi: 'Rẽ trái / Rẽ phải', viRead: 'Re trai / Re fai', zh: '左转 / 右转', py: 'Zuǒ zhuǎn / Yòu zhuǎn' },
+      { cat: 'arah', id: 'Lurus terus', vi: 'Đi thẳng', viRead: 'Di tang', zh: '一直走', py: 'Yìzhí zǒu' },
+      { cat: 'belanja', id: 'Berapa harganya?', vi: 'Cái này bao nhiêu tiền?', viRead: 'Kay nay bao nyiu tien?', zh: '这个多少钱？', py: 'Zhège duōshao qián?' },
+      { cat: 'belanja', id: 'Bisa lebih murah sedikit?', vi: 'Bớt một chút được không?', viRead: 'Bot mot cut duok khong?', zh: '可以便宜一点吗？', py: 'Kěyǐ piányi yìdiǎn ma?' },
+      { cat: 'belanja', id: 'Saya mau beli ini', vi: 'Tôi muốn mua cái này', viRead: 'Toy muon mua kay nay', zh: '我要买这个', py: 'Wǒ yào mǎi zhège' },
+      { cat: 'belanja', id: 'Ada ukuran yang lebih besar?', vi: 'Có cỡ lớn hơn không?', viRead: 'Ko ko lon hon khong?', zh: '有大一点的尺码吗？', py: 'Yǒu dà yìdiǎn de chǐmǎ ma?' },
+      { cat: 'darurat', id: 'Tolong bantu saya!', vi: 'Làm ơn giúp tôi!', viRead: 'Lam on zup toy!', zh: '请帮帮我！', py: 'Qǐng bāngbang wǒ!' },
+      { cat: 'darurat', id: 'Saya tersesat', vi: 'Tôi bị lạc đường', viRead: 'Toy bi lak duong', zh: '我迷路了', py: 'Wǒ mílù le' },
+      { cat: 'darurat', id: 'Paspor saya hilang', vi: 'Tôi bị mất hộ chiếu', viRead: 'Toy bi mat ho ciu', zh: '我的护照丢了', py: 'Wǒ de hùzhào diū le' },
+      { cat: 'darurat', id: 'Panggil polisi / rumah sakit', vi: 'Gọi cảnh sát / bệnh viện', viRead: 'Goy kany sat / beny vien', zh: '叫警察 / 去医院', py: 'Jiào jǐngchá / Qù yīyuàn' },
+      { cat: 'darurat', id: 'Tolong bicara lebih pelan', vi: 'Làm ơn nói chậm hơn', viRead: 'Lam on noy cam hon', zh: '请说慢一点', py: 'Qǐng shuō màn yìdiǎn' },
+    ];
+
+    const ITIN_HOTELS = [
+      { key: 'baiman', city: 'Beijing', dates: '19–22 Des (3 malam)', name: 'Baiman Hotel', address: '3rd Floor, Building 2, Building 6, Zone 2, Nanyuan Beili, Fengtai District, Beijing', zh: '北京市丰台区南苑北里二区6号楼（2号楼3层）', metro: 'Heyi Station (和义站) Exit D, atau Donggaodi Station (东高地站) Exit D', station: 'Beijingnan / Beijing South (北京南站)', stationZh: '北京南站' },
+      { key: 'yangshi', city: 'Hangzhou', dates: '22–23 Des (1 malam)', name: 'Yangshi Hotel', address: 'No.438 Qingtai Street, Shangcheng District, Hangzhou, Zhejiang', zh: '杭州市上城区清泰街438号', metro: 'Dingan Road Station (定安路站) Exit A (prioritas), atau Jiangcheng Road Station (江城路站)', station: 'Hangzhou Railway Station (杭州站) — bukan Hangzhou East', stationZh: '杭州站' },
+      { key: 'homeinn', city: 'Shanghai', dates: '23–28 Des (5 malam)', name: 'Homeinn Selected Hotel', address: 'No. 111 Eshan Road, Pudong New Area, Shanghai 200127', zh: '上海市浦东新区峨山路111号', metro: 'Lancun Road Station (蓝村路站), atau Pudian Road Station (浦电路站) Exit 3', station: 'Shanghai Railway Station (上海站)', stationZh: '上海站' },
+      { key: 'hcmc', city: 'Ho Chi Minh City', dates: '28–29 Des (1 malam)', name: 'Hotel belum ada datanya', address: 'Segera pesan dan lengkapi alamat hotel sebelum berangkat.', zh: '', metro: 'Gunakan Grab / taksi ke bandara Tan Son Nhat (SGN).', station: 'Bandara Tan Son Nhat (SGN)', stationZh: '' },
+    ];
+
+    const ITIN_GROUP_TABLE = [
+      { date: '2026-12-21', label: '21 Des', dest: 'Great Wall', group: '06.00', daily: '06.15' },
+      { date: '2026-12-22', label: '22 Des', dest: 'Beijing South Station', group: '06.30', daily: '06.45' },
+      { date: '2026-12-23', label: '23 Des', dest: 'Hangzhou East *', group: '12.45', daily: '13.00' },
+      { date: '2026-12-24', label: '24 Des', dest: 'Shanghai Station', group: '06.30', daily: '06.45' },
+      { date: '2026-12-24', label: '24 Des', dest: 'Stasiun Suzhou (pulang)', group: '18.45', daily: '19.00' },
+      { date: '2026-12-28', label: '28 Des', dest: 'Bandara Pudong (PVG)', group: '10.30', daily: '10.45' },
+      { date: '2026-12-29', label: '29 Des', dest: 'Bandara Tan Son Nhat (SGN)', group: '06.00', daily: '06.15' },
+    ];
+
+    const ITIN_DAYS = [
+      {
+        id: '2026-12-18', dayShort: 'Jum', dateNum: '18', monthShort: 'Des', cityShort: 'CGK', city: 'Jakarta',
+        hotelKey: '', hotelLabel: 'Check-in malam di CGK Terminal 3',
+        transportSummary: 'Ke CGK Terminal 3 (±22.30) · VN-634 01.30 → Hanoi 06.15',
+        mainActivity: 'Check-in malam hari', groupNote: '', alertTone: 'info',
+        alertText: 'Matahari terbenam di Beijing/Shanghai sekitar 16.45–17.00. Siapkan paspor, pakaian musim dingin, dan konfirmasi syarat masuk China/Vietnam.',
+        items: [
+          { time: '±22.30', exact: false, type: 'transit', title: 'Tiba di Soekarno-Hatta Terminal 3', note: 'Sekitar 3 jam sebelum terbang (tiket menyarankan minimal 90 menit). Waktu dari rumah ke bandara sesuaikan lokasimu.' },
+          { time: '01.30', exact: true, type: 'flight', title: 'VN-634 Jakarta (CGK) → Hanoi (dini hari 19 Des)', note: 'Durasi terbang sekitar 4 jam 45 menit, tiba 06.15 waktu Hanoi.' },
+        ],
+      },
+      {
+        id: '2026-12-19', dayShort: 'Sab', dateNum: '19', monthShort: 'Des', cityShort: 'Beijing', city: 'Beijing',
+        hotelKey: 'baiman', hotelLabel: 'Baiman Hotel (Beijing)',
+        transportSummary: 'VN-634 CGK 01.30 → Hanoi 06.15 · VN-512 Hanoi 10.00 → PEK 14.30',
+        mainActivity: 'Tiba 14.30, check-in, Qianmen & Wangfujing', groupNote: '', alertTone: 'info',
+        alertText: 'Cadangan: kalau lelah, makan malam dekat hotel saja dan simpan Qianmen untuk malam lain. Bairong Trade Center (opsi proposal) bisa digeser jika ada waktu.',
+        items: [
+          { time: '06.15–10.00', exact: false, type: 'transit', title: 'Transit di Hanoi', note: 'Sekitar 3 jam 45 menit. Siapkan paspor dan visa transit jika diperlukan.' },
+          { time: '10.00', exact: true, type: 'flight', title: 'VN-512 Hanoi → Beijing (PEK)', note: 'Durasi terbang sekitar 3 jam 30 menit.' },
+          { time: '14.30', exact: true, type: 'flight', title: 'Mendarat di Beijing Capital Airport (PEK)', note: 'Terminal kedatangan internasional Beijing.', cn: [{ label: 'PEK Airport', zh: '北京首都国际机场', py: 'Běijīng Shǒudū Guójì Jīchǎng' }] },
+          { time: '16.30', exact: true, type: 'transit', title: 'Bagasi dan imigrasi selesai', note: 'Sekitar 2 jam setelah mendarat.' },
+          { time: '16.45–17.50', exact: false, type: 'transit', title: 'Perjalanan ke Baiman Hotel', note: '±60–65 menit. Rombongan 11 orang: 3 mobil atau 2 van.', cn: [{ label: 'Baiman Hotel', zh: '北京市丰台区南苑北里二区6号楼（2号楼3层）', py: '' }] },
+          { time: '±18.00', exact: false, type: 'hotel', title: 'Check-in & istirahat sebentar', note: 'Baiman Hotel, Fengtai District, Beijing.' },
+          { time: '18.30–19.00', exact: false, type: 'transit', title: 'Ke Qianmen Street', note: '±25–35 menit dari hotel.' },
+          { time: '19.00–20.15', exact: false, type: 'food', title: 'Makan malam & jalan-jalan di Qianmen Street', note: 'Kawasan jalan bersejarah Beijing.', cn: [{ label: 'Qianmen', zh: '前门大街', py: 'Qiánmén Dàjiē' }] },
+          { time: '20.15–20.35', exact: false, type: 'transit', title: 'Ke Wangfujing', note: '±15–20 menit dengan taksi.' },
+          { time: '20.35–22.00', exact: false, type: 'food', title: 'Wangfujing — jajanan malam', note: 'Jalan pedestrian belanja & kuliner malam.', cn: [{ label: 'Wangfujing', zh: '王府井步行街', py: 'Wángfǔjǐng Bùxíngjiē' }] },
+          { time: '22.00–22.50', exact: false, type: 'transit', title: 'Kembali ke Baiman Hotel', note: '±40–50 menit.' },
+        ],
+      },
+      {
+        id: '2026-12-20', dayShort: 'Min', dateNum: '20', monthShort: 'Des', cityShort: 'Beijing', city: 'Beijing',
+        hotelKey: 'baiman', hotelLabel: 'Baiman Hotel (Beijing)',
+        transportSummary: 'DiDi, taksi, atau metro', mainActivity: 'Forbidden City, Si Ji Min Fu, Jingshan',
+        groupNote: '', alertTone: 'warn',
+        alertText: 'Wajib reservasi tiket Forbidden City per orang dengan paspor! Untuk Si Ji Min Fu (11 orang), sebaiknya reservasi & datang lebih awal.',
+        items: [
+          { time: '07.30', exact: false, type: 'food', title: 'Sarapan di hotel', note: 'Persiapan berangkat ke pusat kota.' },
+          { time: '08.15–08.55', exact: false, type: 'transit', title: 'Perjalanan ke Tiananmen Square', note: '±35–45 menit dengan DiDi/van. Dengan metro ±50–60 menit termasuk jalan ke Heyi Station & transfer.', cn: [{ label: 'Heyi Station', zh: '和义站', py: '' }] },
+          { time: '09.00–09.45', exact: false, type: 'spot', title: 'Tiananmen Square', note: 'Ada pemeriksaan keamanan — siapkan paspor masing-masing.', cn: [{ label: 'Tiananmen', zh: '天安门广场', py: "Tiān'ānmén Guǎngchǎng" }] },
+          { time: '09.45–10.00', exact: false, type: 'transit', title: 'Jalan kaki ke Forbidden City', note: '±10 menit.' },
+          { time: '10.00–13.00', exact: false, type: 'spot', title: 'Forbidden City (Palace Museum)', note: 'Wajib reservasi tiket per orang dengan paspor. Keluar lewat gerbang utara.', cn: [{ label: 'Forbidden City', zh: '故宫博物院', py: 'Gùgōng Bówùyuàn' }] },
+          { time: '13.00–14.30', exact: false, type: 'food', title: 'Makan di Si Ji Min Fu (Bebek Peking)', note: 'Untuk 11 orang sebaiknya reservasi dan datang lebih awal; cek cabang terdekat dari Forbidden City.', cn: [{ label: 'Si Ji Min Fu', zh: '四季民福', py: '' }] },
+          { time: '14.30–16.00', exact: false, type: 'spot', title: 'Jingshan Park (opsional)', note: 'Jalan kaki ±5–10 menit dari gerbang utara Forbidden City jika masih kuat.', cn: [{ label: 'Jingshan Park', zh: '景山公园', py: 'Jǐngshān Gōngyuán' }] },
+          { time: '16.15–17.05', exact: false, type: 'transit', title: 'Kembali ke Baiman Hotel', note: '±40–50 menit. Wangfujing sudah dijadwalkan di 19 Des.' },
+        ],
+      },
+      {
+        id: '2026-12-21', dayShort: 'Sen', dateNum: '21', monthShort: 'Des', cityShort: 'Beijing', city: 'Beijing',
+        hotelKey: 'baiman', hotelLabel: 'Baiman Hotel (Beijing)',
+        transportSummary: 'Mobil atau tur', mainActivity: 'Badaling Great Wall & Summer Palace',
+        groupNote: 'Berangkat rombongan 11 org: 06.00 (jadwal harian 06.15)', alertTone: 'warn',
+        alertText: 'Jadwal hari ini ketat. Jika Great Wall molor, Summer Palace bisa dipersingkat atau dipindah ke hari lain. Cek jam masuk terakhir musim dingin (±16.00–16.30).',
+        items: [
+          { time: '06.15', exact: false, groupTime: '06.00', type: 'transit', title: 'Sarapan cepat/bungkus & berangkat dari hotel', note: 'Kumpul di lobi 10 menit sebelum jam rombongan (05.50).' },
+          { time: '06.15–08.30', exact: false, type: 'transit', title: 'Perjalanan ke Great Wall Badaling', note: '±2–2,25 jam dari hotel.' },
+          { time: '08.30–11.45', exact: false, type: 'spot', title: 'Great Wall Badaling', note: 'Jalan, foto, cable car jika perlu. Bawa sarung tangan & jaket tebal.', cn: [{ label: 'Badaling', zh: '八达岭长城', py: 'Bādálǐng Chángchéng' }] },
+          { time: '11.45–12.30', exact: false, type: 'food', title: 'Makan siang di area Great Wall', note: 'Istirahat sebelum lanjut perjalanan.' },
+          { time: '12.30–14.00', exact: false, type: 'transit', title: 'Perjalanan ke Summer Palace', note: '±1–1,5 jam dari Badaling.' },
+          { time: '14.00–16.30', exact: false, type: 'spot', title: 'Summer Palace (East Gate)', note: 'Masuk lewat East Gate (metro terdekat Xi Yuan). Cek jam masuk terakhir musim dingin (~16.00–16.30).', cn: [{ label: 'Summer Palace', zh: '颐和园', py: 'Yíhéyuán' }, { label: 'Xi Yuan', zh: '西苑站', py: '' }] },
+          { time: '16.45–18.00', exact: false, type: 'transit', title: 'Kembali ke Baiman Hotel', note: '±60–75 menit (jam sibuk sore).' },
+          { time: '19.00', exact: false, type: 'pack', title: 'Makan malam & beres-beres koper', note: 'Siapkan koper & paspor untuk kereta G41 ke Hangzhou besok pagi.' },
+        ],
+      },
+      {
+        id: '2026-12-22', dayShort: 'Sel', dateNum: '22', monthShort: 'Des', cityShort: 'Hangzhou', city: 'Hangzhou',
+        hotelKey: 'yangshi', hotelLabel: 'Yangshi Hotel (Hangzhou)',
+        transportSummary: 'G41 Beijing South 08.56 → Hangzhou East 13.24',
+        mainActivity: 'Check-in, Leifeng Pagoda, West Lake, Qinghefang',
+        groupNote: 'Berangkat rombongan 11 org: 06.30 ke Beijing South (harian 06.45)', alertTone: 'info',
+        alertText: 'Yangshi Hotel dekat Hangzhou Railway Station (杭州站), BUKAN Hangzhou East (杭州东站). Bawa bekal makan siang untuk di kereta G41.',
+        items: [
+          { time: '06.15–06.45', exact: false, type: 'hotel', title: 'Sarapan & check-out Baiman Hotel', note: 'Kalau restoran belum buka, minta sarapan bungkus.' },
+          { time: '06.45–07.25', exact: false, groupTime: '06.30', type: 'transit', title: 'Ke Beijing South Railway Station', note: '±25–40 menit taksi/DiDi. Tiba sekitar 07.30 (±1,5 jam sebelum berangkat).', cn: [{ label: 'Beijing South', zh: '北京南站', py: 'Běijīng Nánzhàn' }] },
+          { time: '07.30–08.40', exact: false, type: 'transit', title: 'Cek tiket, paspor & pemeriksaan keamanan', note: 'Pastikan 11 kursi berdekatan. Tunggu di ruang tunggu.' },
+          { time: '08.56', exact: true, type: 'train', title: 'Kereta G41 Beijing South → Hangzhou East', note: 'Second class, durasi 4 jam 28 menit. Bawa bekal untuk makan siang di kereta.' },
+          { time: '13.24', exact: true, type: 'train', title: 'Tiba di Hangzhou East Station', note: 'Stasiun kereta cepat utama Hangzhou.', cn: [{ label: 'Hangzhou East', zh: '杭州东站', py: 'Hángzhōu Dōngzhàn' }] },
+          { time: '13.24–13.50', exact: false, type: 'transit', title: 'Keluar stasiun & cari taksi/metro', note: '±20–30 menit untuk mengumpulkan rombongan dan koper.' },
+          { time: '13.50–14.30', exact: false, type: 'transit', title: 'Ke Yangshi Hotel (Qingtai Street)', note: '±25–40 menit taksi/DiDi. Hotel dekat Hangzhou Station, bukan Hangzhou East.', cn: [{ label: 'Yangshi Hotel', zh: '杭州市上城区清泰街438号', py: '' }, { label: 'Qingtai St', zh: '清泰街', py: '' }] },
+          { time: '±14.35', exact: false, type: 'hotel', title: 'Check-in Yangshi Hotel', note: 'Kalau kamar belum siap, titip bagasi dulu.' },
+          { time: '15.15–15.45', exact: false, type: 'transit', title: 'Ke Leifeng Pagoda', note: '±20–30 menit taksi/DiDi.' },
+          { time: '15.45–17.15', exact: false, type: 'spot', title: 'Leifeng Pagoda', note: 'Matahari terbenam sekitar 16.55 — cek jam masuk terakhir.', cn: [{ label: 'Leifeng Pagoda', zh: '雷峰塔', py: '' }] },
+          { time: '17.15–18.15', exact: false, type: 'spot', title: 'Jalan santai di tepi West Lake', note: 'Menikmati suasana sore Danau Barat.', cn: [{ label: 'West Lake', zh: '西湖', py: 'Xīhú' }] },
+          { time: '18.15–20.15', exact: false, type: 'food', title: 'Makan malam di Greentea Restaurant', note: 'Cek cabang dan reservasi untuk 11 orang.', cn: [{ label: 'Greentea', zh: '绿茶餐厅', py: '' }] },
+          { time: '20.15–20.40', exact: false, type: 'transit', title: 'Ke Qinghefang Street', note: '±10–15 menit dengan taksi.' },
+          { time: '20.40–22.00', exact: false, type: 'food', title: 'Qinghefang Street — jajan malam & dessert', note: 'Kawasan kuliner tradisional Hangzhou.', cn: [{ label: 'Qinghefang', zh: '清河坊', py: '' }, { label: 'Hefang St', zh: '河坊街', py: 'Héfáng Jiē' }] },
+          { time: '22.00–22.20', exact: false, type: 'transit', title: 'Kembali ke Yangshi Hotel', note: '±10–15 menit.' },
+        ],
+      },
+      {
+        id: '2026-12-23', dayShort: 'Rab', dateNum: '23', monthShort: 'Des', cityShort: 'Shanghai', city: 'Hangzhou → Shanghai',
+        hotelKey: 'homeinn', hotelLabel: 'Homeinn Selected (Shanghai)',
+        transportSummary: 'D3142 Hangzhou East 14.54 → Hongqiao 15.56',
+        mainActivity: 'Qingshan Lake Water Forest & Yuyuan malam',
+        groupNote: 'Tabel rombongan mencatat 12.45 (vs 13.00) untuk Hangzhou East', alertTone: 'warn',
+        alertText: 'Hari sangat padat! Kereta 14.54 tidak menunggu — batas pulang dari Qingshan Lake paling lambat ±11.15. Siapkan cadangan West Lake jika batal. (Catatan: tabel rombongan mencantumkan 12.45 vs 13.00; pastikan jam kumpul ke stasiun.)',
+        items: [
+          { time: '06.15–06.45', exact: false, type: 'hotel', title: 'Sarapan & check-out Yangshi Hotel', note: 'Pan Fang Chun / Hui Xin kalau sudah buka, atau di hotel. Bawa semua koper.' },
+          { time: '06.45–07.00', exact: false, type: 'transit', title: 'Kumpul di lobi (2 van charter)', note: 'Pakai 2 van charter yang muat koper — lebih aman dari 3 DiDi biasa.' },
+          { time: '07.00–08.30', exact: false, type: 'transit', title: "Ke Qingshan Lake Water Forest (Lin'an)", note: '±1–1,5 jam dengan mobil. Metro Line 16 (青山湖站 Exit D) perlu transfer & tidak cocok membawa koper.', cn: [{ label: 'Qingshan Metro', zh: '青山湖站', py: '' }] },
+          { time: '08.30–11.00', exact: false, type: 'spot', title: 'Qingshan Lake Water Forest', note: 'Tiket sekitar ¥40/org, buka ±08.00–17.00 (cek ulang). Datang pagi untuk cahaya bagus.', cn: [{ label: 'Qingshan Lake', zh: '青山湖水上森林', py: '' }] },
+          { time: '11.00–11.15', exact: false, type: 'transit', title: 'Kumpul & berangkat (batas waktu!)', note: 'Paling lambat berangkat ±11.15 agar aman mengejar kereta.' },
+          { time: '11.15–12.45', exact: false, type: 'transit', title: 'Ke Hangzhou East Station', note: '±1–1,5 jam perjalanan darat.', cn: [{ label: 'Hangzhou East', zh: '杭州东站', py: 'Hángzhōu Dōngzhàn' }] },
+          { time: '12.45–13.45', exact: false, type: 'food', title: 'Makan siang di area Hangzhou East', note: 'Area stasiun kereta cepat Hangzhou.' },
+          { time: '13.45–14.40', exact: false, type: 'transit', title: 'Cek tiket, pemeriksaan keamanan & tunggu', note: 'Siapkan paspor semua penumpang.' },
+          { time: '14.54', exact: true, type: 'train', title: 'Kereta D3142 Hangzhou East → Shanghai Hongqiao', note: 'Durasi 1 jam 2 menit.' },
+          { time: '15.56', exact: true, type: 'train', title: 'Tiba di Shanghai Hongqiao Station', note: 'Stasiun hub barat Shanghai.', cn: [{ label: 'Hongqiao', zh: '上海虹桥站', py: 'Shànghǎi Hóngqiáozhàn' }] },
+          { time: '16.05–17.15', exact: false, type: 'transit', title: 'Ke Homeinn Selected, Eshan Road (Pudong)', note: '±55–75 menit dengan taksi, DiDi, atau van.', cn: [{ label: 'Homeinn Hotel', zh: '上海市浦东新区峨山路111号', py: '' }, { label: 'Eshan Rd', zh: '峨山路', py: '' }] },
+          { time: '±17.15', exact: false, type: 'hotel', title: 'Check-in & istirahat sebentar', note: 'Menginap 5 malam (23–28 Des).' },
+          { time: '17.30–18.15', exact: false, type: 'transit', title: 'Ke Yuyuan Garden', note: '±35–50 menit.' },
+          { time: '18.15–20.30', exact: false, type: 'food', title: 'Area Yuyuan & makan malam', note: 'Taman dalam biasanya tutup sore; Yuyuan Bazaar ramai malam hari.', cn: [{ label: 'Yuyuan', zh: '豫园', py: 'Yùyuán' }] },
+          { time: '20.30–21.20', exact: false, type: 'transit', title: 'Kembali ke Homeinn Selected', note: '±40–50 menit.' },
+        ],
+      },
+      {
+        id: '2026-12-24', dayShort: 'Kam', dateNum: '24', monthShort: 'Des', cityShort: 'Suzhou', city: 'Suzhou (Day Trip)',
+        hotelKey: 'homeinn', hotelLabel: 'Homeinn Selected (Shanghai)',
+        transportSummary: 'G7006 Shanghai 09.00 → Suzhou 09.25 · D2905 20.35 → 21.04',
+        mainActivity: 'Taman & kota tua Suzhou',
+        groupNote: 'Berangkat rombongan: 06.30 (Shanghai) & 18.45 (pulang Suzhou)', alertTone: 'info',
+        alertText: 'Hari ini sengaja di luar Shanghai karena diprediksi hujan di sana. Cek jam metro terakhir saat tiba kembali di Shanghai malam hari (±21.04).',
+        items: [
+          { time: '06.15–06.45', exact: false, type: 'food', title: 'Bangun & sarapan di hotel / bungkus', note: 'Berangkat pagi menuju stasiun.' },
+          { time: '06.45–07.45', exact: false, groupTime: '06.30', type: 'transit', title: 'Ke Shanghai Railway Station', note: '±35–50 mnt taksi/DiDi (jam pagi ramai) atau ±40–55 mnt metro. Tiba ±07.45–08.00.', cn: [{ label: 'Shanghai St', zh: '上海站', py: 'Shànghǎi Zhàn' }] },
+          { time: '08.00–08.45', exact: false, type: 'transit', title: 'Cek tiket, pemeriksaan keamanan & tunggu', note: 'Sekitar 1 jam sebelum keberangkatan.' },
+          { time: '09.00', exact: true, type: 'train', title: 'Kereta G7006 Shanghai Station → Suzhou', note: 'Durasi 25 menit.' },
+          { time: '09.25', exact: true, type: 'train', title: 'Tiba di Suzhou Station', note: 'Pintu masuk kota tua Suzhou.', cn: [{ label: 'Suzhou St', zh: '苏州站', py: 'Sūzhōu Zhàn' }] },
+          { time: '09.25–10.00', exact: false, type: 'transit', title: "Ke Humble Administrator's Garden", note: '±10–20 menit dengan taksi.' },
+          { time: '10.00–12.30', exact: false, type: 'spot', title: "Humble Administrator's Garden", note: 'Taman klasik ikonik Suzhou.', cn: [{ label: 'Zhuozhengyuan', zh: '拙政园', py: 'Zhuōzhèngyuán' }] },
+          { time: '12.30–13.30', exact: false, type: 'food', title: 'Makan siang di Suzhou', note: 'Bisa coba ikan asam manis atau mie kepiting.' },
+          { time: '13.30–13.45', exact: false, type: 'transit', title: 'Jalan kaki ke Pingjiang Road', note: '±10 menit dari taman.' },
+          { time: '13.45–15.30', exact: false, type: 'spot', title: 'Pingjiang Road & kanal, oleh-oleh', note: 'Kawasan kanal kota tua bersejarah.', cn: [{ label: 'Pingjiang Rd', zh: '平江路', py: 'Píngjiāng Lù' }] },
+          { time: '15.30–16.00', exact: false, type: 'transit', title: 'Ke Shantang Street (opsional)', note: '±15–20 menit dengan taksi.' },
+          { time: '16.00–17.45', exact: false, type: 'spot', title: 'Shantang Street', note: 'Suasana sore menuju malam di tepi sungai.', cn: [{ label: 'Shantang St', zh: '山塘街', py: 'Shāntáng Jiē' }] },
+          { time: '17.45–19.00', exact: false, type: 'food', title: 'Makan malam di Suzhou', note: 'Jangan terlalu larut karena jadwal balik ke stasiun.' },
+          { time: '19.00–19.35', exact: false, groupTime: '18.45', type: 'transit', title: 'Ke Stasiun Suzhou', note: '±20–30 menit dengan taksi.', cn: [{ label: 'Suzhou St', zh: '苏州站', py: 'Sūzhōu Zhàn' }] },
+          { time: '19.35–20.20', exact: false, type: 'transit', title: 'Cek tiket, pemeriksaan keamanan & tunggu', note: 'Pastikan seluruh rombongan sudah di gate.' },
+          { time: '20.35', exact: true, type: 'train', title: 'Kereta D2905 Suzhou → Shanghai Station', note: 'Durasi 29 menit.' },
+          { time: '21.04', exact: true, type: 'train', title: 'Tiba di Shanghai Station', note: 'Lanjut perjalanan pulang ke Pudong.', cn: [{ label: 'Shanghai St', zh: '上海站', py: 'Shànghǎi Zhàn' }] },
+          { time: '21.10–22.10', exact: false, type: 'transit', title: 'Ke hotel di Pudong', note: '±45–60 mnt taksi, DiDi, atau metro (cek jam metro terakhir).' },
+        ],
+      },
+      {
+        id: '2026-12-25', dayShort: 'Jum', dateNum: '25', monthShort: 'Des', cityShort: 'Shanghai', city: 'Shanghai',
+        hotelKey: 'homeinn', hotelLabel: 'Homeinn Selected (Shanghai)',
+        transportSummary: 'Metro atau taksi', mainActivity: 'Shanghai Tower, museum, Nanjing Rd, The Bund, North Bund',
+        groupNote: '', alertTone: 'warn',
+        alertText: 'Hari Natal — kawasan The Bund & Xintiandi kemungkinan ramai sore/malam hari. Tambahkan 15–30 menit cadangan di jalan. Sunset sekitar 16.45.',
+        items: [
+          { time: '08.30', exact: false, type: 'food', title: 'Sarapan & berangkat dari hotel', note: 'Menuju area finansial Lujiazui.' },
+          { time: '08.45–09.15', exact: false, type: 'transit', title: 'Ke Shanghai Tower (Lujiazui)', note: '±25–35 menit.', cn: [{ label: 'Lujiazui', zh: '陆家嘴', py: '' }] },
+          { time: '09.15–11.30', exact: false, type: 'spot', title: 'Shanghai Tower — dek observasi', note: 'Cek jam buka & tiket untuk 11 orang.', cn: [{ label: 'Shanghai Tower', zh: '上海中心大厦', py: '' }] },
+          { time: '11.30–12.30', exact: false, type: 'food', title: 'Makan siang di area Lujiazui', note: 'Banyak pilihan di mal sekitar menara.' },
+          { time: '12.30–13.00', exact: false, type: 'transit', title: 'Ke museum', note: '±20–30 menit.' },
+          { time: '13.00–14.30', exact: false, type: 'spot', title: 'Museum ("Shanghai portal museum")', note: 'Cek ejaan resmi & lokasi museum di peta sebelum berangkat.' },
+          { time: '14.30–15.00', exact: false, type: 'transit', title: 'Ke Nanjing Road', note: '±15–25 menit.' },
+          { time: '15.00–16.15', exact: false, type: 'spot', title: 'Nanjing Road & LV Boat', note: 'Belanja & jalan santai.', cn: [{ label: 'Nanjing Rd', zh: '南京路步行街', py: '' }] },
+          { time: '16.15–16.30', exact: false, type: 'transit', title: 'Jalan kaki ke The Bund', note: '±15 menit.' },
+          { time: '16.30–18.00', exact: false, type: 'spot', title: 'The Bund — skyline senja', note: 'Matahari terbenam sekitar 16.45, lampu gedung mulai menyala.', cn: [{ label: 'The Bund', zh: '外滩', py: 'Wàitān' }] },
+          { time: '18.00–18.40', exact: false, type: 'transit', title: 'Ke North Bund', note: '±15–25 menit dengan taksi.' },
+          { time: '18.40–20.00', exact: false, type: 'spot', title: 'North Bund', note: 'Sudut pandang foto skyline Pudong dari utara.', cn: [{ label: 'North Bund', zh: '北外滩', py: 'Běi Wàitān' }] },
+          { time: '20.00–20.45', exact: false, type: 'food', title: 'Makan malam', note: 'Di sekitar Bund / North Bund.' },
+          { time: '20.45–21.30', exact: false, type: 'transit', title: 'Kembali ke Homeinn Selected', note: '±35–45 menit.' },
+        ],
+      },
+      {
+        id: '2026-12-26', dayShort: 'Sab', dateNum: '26', monthShort: 'Des', cityShort: 'Disney', city: 'Shanghai Disneyland',
+        hotelKey: 'homeinn', hotelLabel: 'Homeinn Selected (Shanghai)',
+        transportSummary: 'Metro (±60–80 mnt) atau DiDi (±40–55 mnt)',
+        mainActivity: 'Shanghai Disneyland seharian', groupNote: '', alertTone: 'info',
+        alertText: 'Dipilih karena prediksi antrean paling rendah. Karena jatuh di hari Sabtu, cek ulang prediksi & jam buka di aplikasi Shanghai Disney Resort mendekati hari H.',
+        items: [
+          { time: '06.15', exact: false, type: 'food', title: 'Sarapan cepat & berangkat dari hotel', note: 'Siapkan tiket per orang dengan paspor masing-masing.' },
+          { time: '06.30–07.45', exact: false, type: 'transit', title: 'Ke Shanghai Disneyland', note: '±60–80 menit dengan metro (cek rute) atau ±40–55 menit dengan DiDi.', cn: [{ label: 'Disneyland', zh: '上海迪士尼度假区', py: 'Shànghǎi Díshìní Dùjiàqū' }] },
+          { time: '07.45', exact: false, type: 'spot', title: 'Tiba di gerbang & antre masuk', note: 'Cek jam buka resmi di aplikasi Shanghai Disney Resort.' },
+          { time: 'Seharian', exact: false, type: 'spot', title: 'Wahana, area tematik, parade & makan siang', note: 'Gunakan sepatu paling nyaman & pakaian berlapis hangat.' },
+          { time: 'Malam', exact: false, type: 'spot', title: 'Pertunjukan penutup (jika ada)', note: 'Cek jadwal show hari itu di aplikasi resmi.' },
+          { time: '±21.00–22.30', exact: false, type: 'transit', title: 'Pulang ke Homeinn Selected', note: '±60–90 menit (padat setelah pertunjukan penutup).' },
+        ],
+      },
+      {
+        id: '2026-12-27', dayShort: 'Min', dateNum: '27', monthShort: 'Des', cityShort: 'Shanghai', city: 'Shanghai',
+        hotelKey: 'homeinn', hotelLabel: 'Homeinn Selected (Shanghai)',
+        transportSummary: 'Metro atau taksi', mainActivity: 'Wukang Road, Xintiandi, 1000 Trees',
+        groupNote: '', alertTone: 'info',
+        alertText: 'Malam hari waktunya packing & siapkan paspor + e-tiket VN-525 untuk penerbangan ke Ho Chi Minh City besok.',
+        items: [
+          { time: '09.00', exact: false, type: 'food', title: 'Sarapan & berangkat dari hotel', note: 'Ritme lebih santai setelah Disneyland.' },
+          { time: '09.15–10.05', exact: false, type: 'transit', title: 'Ke Wukang Road', note: '±40–50 menit metro atau DiDi.' },
+          { time: '10.05–12.00', exact: false, type: 'spot', title: 'Wukang Road & toko roti', note: 'Di catatan tertulis "Apoli ita bakery" — cek ejaan sebelum dicari di peta.', cn: [{ label: 'Wukang Rd', zh: '武康路', py: 'Wǔkāng Lù' }] },
+          { time: '12.00–13.30', exact: false, type: 'food', title: 'Makan siang', note: 'Banyak kafe & restoran di sekitar Wukang/Anfu Rd.' },
+          { time: '13.30–13.50', exact: false, type: 'transit', title: 'Ke Xintiandi', note: '±15–20 menit taksi atau metro.' },
+          { time: '13.50–15.45', exact: false, type: 'spot', title: 'Xintiandi', note: 'Kawasan gaya hidup & arsitektur Shikumen.', cn: [{ label: 'Xintiandi', zh: '新天地', py: 'Xīntiāndì' }] },
+          { time: '15.45–16.20', exact: false, type: 'transit', title: 'Ke 1000 Trees', note: '±20–30 menit dengan taksi.' },
+          { time: '16.20–18.00', exact: false, type: 'spot', title: '1000 Trees — nikmati senja', note: 'Arsitektur ikonik bertingkat di tepi Suzhou Creek.', cn: [{ label: '1000 Trees', zh: '千树', py: '' }] },
+          { time: '18.00–19.30', exact: false, type: 'food', title: 'Makan malam terakhir di Shanghai', note: 'Sekitar mal 1000 Trees atau dekat hotel.' },
+          { time: '19.30–20.20', exact: false, type: 'transit', title: 'Kembali ke Homeinn Selected', note: '±40–50 menit.' },
+          { time: 'Malam', exact: false, type: 'pack', title: 'Packing & cek dokumen terbang', note: 'Siapkan paspor, tiket VN-525, dan timbang koper.' },
+        ],
+      },
+      {
+        id: '2026-12-28', dayShort: 'Sen', dateNum: '28', monthShort: 'Des', cityShort: 'HCMC', city: 'Shanghai → HCMC',
+        hotelKey: 'hcmc', hotelLabel: 'Ho Chi Minh City (hotel belum ada)',
+        transportSummary: 'VN-525 PVG Terminal 1 15.25 → SGN 18.55',
+        mainActivity: 'Check-out, terbang ke Ho Chi Minh City',
+        groupNote: 'Berangkat rombongan 11 org: 10.30 ke Bandara PVG (harian 10.45)', alertTone: 'warn',
+        alertText: 'Hotel Ho Chi Minh City (28–29 Des) belum ada datanya — segera pesan dan simpan alamatnya agar driver Grab/taksi mudah menemukan.',
+        items: [
+          { time: '08.00', exact: false, type: 'pack', title: 'Sarapan & packing akhir', note: 'Pastikan tidak ada barang tertinggal di kamar.' },
+          { time: '±10.45', exact: false, groupTime: '10.30', type: 'hotel', title: 'Check-out & berangkat ke PVG Terminal 1', note: 'Kumpul di lobi lebih awal untuk 11 orang + bagasi besar.', cn: [{ label: 'PVG T1', zh: '上海浦东国际机场T1航站楼', py: 'Shànghǎi Pǔdōng Guójì Jīchǎng T1 Hángzhànlóu' }] },
+          { time: '10.45–11.45', exact: false, type: 'transit', title: 'Perjalanan ke Bandara Pudong (PVG)', note: '±45–60 menit taksi/DiDi. Metro ±70–90 menit termasuk transfer.' },
+          { time: '±12.00', exact: false, type: 'transit', title: 'Tiba di bandara (±3 jam sebelum terbang)', note: 'Check-in bagasi, imigrasi, dan tax refund bila ada.' },
+          { time: '15.25', exact: true, type: 'flight', title: 'VN-525 PVG Terminal 1 → Ho Chi Minh City (SGN)', note: 'Durasi terbang sekitar 4 jam 30 menit.' },
+          { time: '18.55', exact: true, type: 'flight', title: 'Tiba di Tan Son Nhat (SGN)', note: 'Waktu lokal Ho Chi Minh City (Sama dengan WIB).' },
+          { time: '19.00–20.00', exact: false, type: 'transit', title: 'Imigrasi & ambil bagasi', note: '±45–60 menit.' },
+          { time: '20.00–21.00', exact: false, type: 'hotel', title: 'Ke hotel di Ho Chi Minh City', note: '±30–45 menit dengan Grab atau taksi, tergantung area (hotel belum ada datanya).' },
+        ],
+      },
+      {
+        id: '2026-12-29', dayShort: 'Sel', dateNum: '29', monthShort: 'Des', cityShort: 'Jakarta', city: 'HCMC → Jakarta',
+        hotelKey: '', hotelLabel: 'Pulang ke Jakarta (selesai)',
+        transportSummary: 'VN-631 SGN 10.30 → CGK Terminal 3 13.50',
+        mainActivity: 'Pulang ke Indonesia',
+        groupNote: 'Berangkat rombongan 11 org: 06.00 ke Bandara SGN (harian 06.15)', alertTone: 'info',
+        alertText: 'Selamat kembali ke Indonesia! Pastikan tidak ada paspor atau charger tertinggal saat check-out pagi.',
+        items: [
+          { time: '±06.15', exact: false, groupTime: '06.00', type: 'hotel', title: 'Check-out & berangkat ke bandara SGN', note: 'Rombongan 11 orang berangkat 06.00 (kumpul 05.50).' },
+          { time: '06.15–07.00', exact: false, type: 'transit', title: 'Perjalanan ke Tan Son Nhat (SGN)', note: '±20–40 menit dengan Grab/taksi (jalan masih sepi), tergantung lokasi hotel.' },
+          { time: '±07.30', exact: false, type: 'transit', title: 'Tiba di bandara (±3 jam sebelum terbang)', note: 'Check-in & imigrasi keluar Vietnam.' },
+          { time: '10.30', exact: true, type: 'flight', title: 'VN-631 Ho Chi Minh City (SGN) → Jakarta (CGK T3)', note: 'Durasi terbang sekitar 3 jam 20 menit.' },
+          { time: '13.50', exact: true, type: 'flight', title: 'Tiba di Jakarta (CGK Terminal 3)', note: 'Perjalanan selesai!' },
+        ],
+      },
+    ];
+
+    const ITIN_PLACES_CN = [
+      { city: 'Beijing', name: 'Tiananmen Square', zh: '天安门广场', py: "Tiān'ānmén Guǎngchǎng", note: '' },
+      { city: 'Beijing', name: 'Forbidden City', zh: '故宫博物院', py: 'Gùgōng Bówùyuàn', note: '' },
+      { city: 'Beijing', name: 'Jingshan Park', zh: '景山公园', py: 'Jǐngshān Gōngyuán', note: '' },
+      { city: 'Beijing', name: 'Shichahai', zh: '什刹海', py: 'Shíchàhǎi', note: '' },
+      { city: 'Beijing', name: 'Wangfujing', zh: '王府井步行街', py: 'Wángfǔjǐng Bùxíngjiē', note: '' },
+      { city: 'Beijing', name: 'Qianmen Street', zh: '前门大街', py: 'Qiánmén Dàjiē', note: '' },
+      { city: 'Beijing', name: 'Great Wall Badaling', zh: '八达岭长城', py: 'Bādálǐng Chángchéng', note: '' },
+      { city: 'Beijing', name: 'Great Wall Mutianyu', zh: '慕田峪长城', py: 'Mùtiányù Chángchéng', note: '' },
+      { city: 'Beijing', name: 'Summer Palace', zh: '颐和园', py: 'Yíhéyuán', note: '' },
+      { city: 'Beijing', name: 'Bandara Beijing Capital (PEK)', zh: '北京首都国际机场', py: 'Běijīng Shǒudū Guójì Jīchǎng', note: '' },
+      { city: 'Beijing', name: 'Beijing South Railway Station', zh: '北京南站', py: 'Běijīng Nánzhàn', note: '' },
+      { city: 'Hangzhou', name: 'Hangzhou East Station', zh: '杭州东站', py: 'Hángzhōu Dōngzhàn', note: '' },
+      { city: 'Hangzhou', name: 'Hangzhou Railway Station', zh: '杭州站', py: 'Hángzhōu Zhàn', note: '' },
+      { city: 'Hangzhou', name: 'West Lake', zh: '西湖', py: 'Xīhú', note: '' },
+      { city: 'Hangzhou', name: 'Su Causeway', zh: '苏堤', py: 'Sūdī', note: '' },
+      { city: 'Hangzhou', name: 'Broken Bridge', zh: '断桥', py: 'Duànqiáo', note: '' },
+      { city: 'Hangzhou', name: 'Hefang Street', zh: '河坊街', py: 'Héfáng Jiē', note: '' },
+      { city: 'Suzhou', name: 'Suzhou Station', zh: '苏州站', py: 'Sūzhōu Zhàn', note: '' },
+      { city: 'Suzhou', name: "Humble Administrator's Garden", zh: '拙政园', py: 'Zhuōzhèngyuán', note: '' },
+      { city: 'Suzhou', name: 'Pingjiang Road', zh: '平江路', py: 'Píngjiāng Lù', note: '' },
+      { city: 'Suzhou', name: 'Shantang Street', zh: '山塘街', py: 'Shāntáng Jiē', note: '' },
+      { city: 'Shanghai', name: 'Shanghai Railway Station', zh: '上海站', py: 'Shànghǎi Zhàn', note: '' },
+      { city: 'Shanghai', name: 'Shanghai Hongqiao Railway Station', zh: '上海虹桥站', py: 'Shànghǎi Hóngqiáozhàn', note: '' },
+      { city: 'Shanghai', name: 'Bandara Pudong (PVG) Terminal 1', zh: '上海浦东国际机场T1航站楼', py: 'Shànghǎi Pǔdōng Guójì Jīchǎng T1 Hángzhànlóu', note: '' },
+      { city: 'Shanghai', name: 'The Bund', zh: '外滩', py: 'Wàitān', note: '' },
+      { city: 'Shanghai', name: 'North Bund', zh: '北外滩', py: 'Běi Wàitān', note: '' },
+      { city: 'Shanghai', name: 'Wukang Road', zh: '武康路', py: 'Wǔkāng Lù', note: '' },
+      { city: 'Shanghai', name: 'Xintiandi', zh: '新天地', py: 'Xīntiāndì', note: '' },
+      { city: 'Shanghai', name: 'Yuyuan Garden', zh: '豫园', py: 'Yùyuán', note: '' },
+      { city: 'Shanghai', name: 'West Nanjing Road', zh: '南京西路', py: 'Nánjīng Xīlù', note: '' },
+      { city: 'Shanghai', name: 'Beijing Road', zh: '北京东路 / 北京西路', py: 'Běijīng Dōnglù / Xīlù', note: 'Cek di peta mana yang dimaksud.' },
+      { city: 'Shanghai', name: 'Shanghai Disneyland', zh: '上海迪士尼度假区', py: 'Shànghǎi Díshìní Dùjiàqū', note: '' },
+      { city: 'Shanghai', name: 'Wanfu Road (perlu cek)', zh: '安福路', py: 'Ānfú Lù', note: 'Ejaan di proposal tidak pasti; kemungkinan Anfu Road (dekat Wukang Road). Konfirmasi dulu sebelum dipakai di peta.' },
+    ];
+
+    const ITIN_FOOD = [
+      { city: 'Beijing', cat: 'Bebek Peking', name: 'Si Ji Min Fu', zh: '四季民福', py: '', note: 'Ramai — sebaiknya reservasi untuk 11 orang.' },
+      { city: 'Beijing', cat: 'Bebek Peking', name: 'Da Dong', zh: '大董', py: '', note: 'Ramai — sebaiknya reservasi untuk 11 orang.' },
+      { city: 'Beijing', cat: 'Bebek Peking', name: 'Xiao Da Dong', zh: '小大董', py: '', note: 'Ramai — sebaiknya reservasi untuk 11 orang.' },
+      { city: 'Beijing', cat: 'Bebek Peking', name: 'Da Wan Ju', zh: '大碗居', py: '', note: 'Lebih murah.' },
+      { city: 'Beijing', cat: 'Pork Stew', name: 'Chang Chen', zh: '', py: '', note: 'Cek ejaan Mandarin di peta.' },
+      { city: 'Beijing', cat: 'Ikan Kuah', name: 'Tan Yu', zh: '', py: '', note: 'Cek ejaan Mandarin di peta.' },
+      { city: 'Beijing', cat: 'Babat', name: 'Bao De Fung', zh: '爆肚冯', py: 'Bàodǔ Féng', note: 'Kemungkinan 爆肚冯 — cek ulang.' },
+      { city: 'Beijing', cat: 'Jajan', name: 'Niaojie buns (kemungkinan Niujie)', zh: '牛街', py: '', note: 'Cek ulang nama toko.' },
+      { city: 'Beijing', cat: 'Jajan', name: 'Men Ding Li', zh: '', py: '', note: 'Cek ejaan Mandarin di peta.' },
+      { city: 'Beijing', cat: 'Hotpot', name: 'Dong Lai Shun', zh: '东来顺', py: '', note: 'Ramai — sebaiknya reservasi untuk 11 orang.' },
+      { city: 'Beijing', cat: 'Sarapan', name: 'Zhengshen Kui', zh: '', py: '', note: 'Kue manis ala cakue. Cek ulang di peta.' },
+      { city: 'Hangzhou', cat: 'Dessert', name: 'Li Bai Xie', zh: '', py: '', note: 'Cek ejaan Mandarin di peta.' },
+      { city: 'Hangzhou', cat: 'Makan Malam', name: 'Greentea Restaurant (Lu Cha)', zh: '绿茶餐厅', py: '', note: 'Lu Cha di catatan kemungkinan restoran sama; reservasi 11 orang.' },
+      { city: 'Hangzhou', cat: 'Sarapan Murah', name: 'Hui Xin', zh: '', py: '', note: 'Cek jam buka pagi.' },
+      { city: 'Hangzhou', cat: 'Sarapan / Dumpling', name: 'Pan Fang Chun', zh: '', py: '', note: 'Mie bawang daun & fried dumplings.' },
+      { city: 'Hangzhou', cat: 'Lainnya', name: "Yang's Dumpling", zh: '', py: '', note: 'Cek lokasi cabang.' },
+      { city: 'Hangzhou', cat: 'Lainnya', name: 'Dian Du De', zh: '点都德', py: '', note: 'Dim sum.' },
+      { city: 'Hangzhou', cat: 'Jajan Malam', name: 'Qinghefang Street', zh: '清河坊', py: '', note: 'Jajan malam & dessert.' },
+      { city: 'Suzhou', cat: 'Jajan', name: 'Yaba Shengjian', zh: '', py: '', note: 'Sheng jian goreng.' },
+      { city: 'Suzhou', cat: 'Ikan Asam Manis', name: 'Song He Lou', zh: '松鹤楼', py: '', note: 'Restoran klasik Suzhou.' },
+      { city: 'Suzhou', cat: 'Masakan China', name: 'Bao Shi Zhong Can Ting', zh: '', py: '', note: 'Ikan asam manis & terkenal dengan belutnya.' },
+      { city: 'Suzhou', cat: 'Mie Kepiting', name: 'Yu Mian Tang', zh: '', py: '', note: 'Cek ejaan Mandarin di peta.' },
+      { city: 'Shanghai', cat: 'Restoran', name: 'Fei Da Chu (Nanjing Road)', zh: '', py: '', note: 'Cek lokasi & antrean.' },
+      { city: 'Shanghai', cat: 'Jajan', name: 'Ding Xing Dian Bing Tang', zh: '', py: '', note: 'Sandwich pancake terkenal.' },
+      { city: 'Shanghai', cat: 'Xiaolongbao', name: 'Lai Lai Xiao Long', zh: '莱莱小笼', py: '', note: 'Cek antrean cabang.' },
+      { city: 'Shanghai', cat: 'Shaokao / BBQ', name: 'Long Time Ago', zh: '很久以前羊肉串', py: '', note: 'Sate domba panggang.' },
+      { city: 'Shanghai', cat: 'Bebek Peking', name: 'Xiao Da Dong', zh: '小大董', py: '', note: 'Sebaiknya reservasi untuk 11 orang.' },
+    ];
+
+    const ITIN_CHECKLIST = [
+      { id: 'c_fc', group: 'Pemesanan Prioritas', title: 'Tiket Forbidden City (20 Des)', sub: 'Wajib reservasi per orang dengan paspor masing-masing.' },
+      { id: 'c_gw', group: 'Pemesanan Prioritas', title: 'Tiket Summer Palace & Great Wall (21 Des)', sub: 'Cek apakah perlu pesan online atau lewat tur.' },
+      { id: 'c_dl', group: 'Pemesanan Prioritas', title: 'Tiket Shanghai Disneyland (26 Des)', sub: 'Tiket per orang dengan paspor; cek ulang prediksi antrean Sabtu.' },
+      { id: 'c_hcmc', group: 'Pemesanan Prioritas', title: 'Hotel Ho Chi Minh City (28–29 Des)', sub: 'Belum ada datanya di itinerary — segera pesan.' },
+      { id: 'c_train', group: 'Rombongan 11 Orang', title: 'Kursi Kereta G41, D3142, G7006, D2905', sub: 'Pastikan 11 kursi berdekatan untuk semua perjalanan.' },
+      { id: 'c_resv', group: 'Rombongan 11 Orang', title: 'Reservasi restoran ramai (11 orang)', sub: 'Si Ji Min Fu, Greentea, Da Dong, Xiao Da Dong, Dong Lai Shun.' },
+      { id: 'c_van', group: 'Rombongan 11 Orang', title: 'Charter 2 van (23 Des Qingshan Lake)', sub: 'Lebih aman membawa koper dibanding 3 mobil DiDi biasa.' },
+      { id: 'c_visa', group: 'Dokumen & Grup', title: 'Paspor, Visa China & Visa Transit Hanoi / Vietnam', sub: 'Cek syarat masuk untuk semua 11 paspor.' },
+      { id: 'c_chat', group: 'Dokumen & Grup', title: 'Buat grup chat & titik kumpul lobi', sub: 'Kumpul di lobi hotel 10 menit sebelum jam berangkat rombongan.' },
+      { id: 'c_winter', group: 'Perlengkapan & Aplikasi', title: 'Baju musim dingin', sub: 'Jaket tebal, thermal wear, sarung tangan, sepatu nyaman.' },
+      { id: 'c_map', group: 'Perlengkapan & Aplikasi', title: 'Salin nama Mandarin hotel ke DiDi / Baidu Maps', sub: 'Cocokkan nama resmi hotel dari aplikasi booking.' },
+      { id: 'c_verify', group: 'Perlengkapan & Aplikasi', title: 'Cek ejaan "Shanghai portal museum" & "Apoli ita bakery"', sub: 'Juga cek lokasi "Wanfu Road" (kemungkinan Anfu Road 安福路).' },
+    ];
+
+    const DEFAULT_SETTINGS = {
+      theme: 'light', pair: 'id-vi', autoSpeak: true, wakeLock: true, engine: 'ai_audio',
+      speechRate: 1.0, vadThreshold: 0.03, silenceMs: 1100, cooldownMs: 650, provider: 'gemini',
+      apiKeys: { gemini: '', zhipu: '', siliconflow: '', qwen: '', deepseek: '', openrouter: '', custom: '' },
+      customBaseUrl: '', customTextModel: '', customVisionModel: '', customAsrModel: '',
+    };
+
+    let settings = loadSettings();
+    let historyItems = loadHistory();
+    let sessionFeed = [];
+    let activeTab = 'auto';
+    let activePhraseCat = 'all';
+    let activeHistoryFilter = 'ALL';
+    let itinChecks = loadItinChecks();
+    let activeItinSub = 'daily';
+    let selectedItinDate = getInitialItinDate();
+    let itinTextList = [];
+    let itinTextMap = new Map();
+    let isAutoRunning = false;
+    let autoPhase = 'IDLE';
+    let audioCtx = null, analyser = null, micStream = null, micSource = null, pcmProcessor = null, vadRafId = null;
+    let pcmChunks = [], pcmSampleRate = 48000, speechStartedAt = 0, lastVoiceAt = 0;
+    let cooldownTimer = null, wakeLockRef = null, speechRec = null, currentSpeakCancel = null;
+    let dualRecSide = null, dualCtx = null, dualStream = null, dualProcessor = null, dualChunks = [], dualRate = 48000;
+    let camStream = null, camFacing = 'environment', camAutoScan = false, camFrozen = false, camStaticMode = false;
+    let camScanBusy = false, camScanTimer = null, camLastThumb = null, camTorchOn = false, camResults = [], camActiveIdx = -1;
+    let camLastSrcSize = { w: 0, h: 0 };
+    const el = (id) => document.getElementById(id);
+    let toastTimer = null, confirmCallback = null, deferredInstallPrompt = null, swRegistration = null;
+
+    function showToast(msg, ms = 2400) {
+      const t = el('toastEl');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+    }
+    function openConfirmModal(title, message, onOk) {
+      el('confirmTitle').textContent = title;
+      el('confirmMessage').textContent = message;
+      confirmCallback = onOk;
+      el('confirmModal').classList.remove('hidden');
+    }
+    function closeConfirmModal() { el('confirmModal').classList.add('hidden'); confirmCallback = null; }
+    function escapeHtml(str) {
+      return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function copyText(text) {
+      const str = String(text || '');
+      if (!str) return;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = str; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, str.length);
+        const ok = document.execCommand('copy'); document.body.removeChild(ta);
+        if (ok) { showToast('Tersalin ke papan klip'); return; }
+      } catch {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast('Tersalin')).catch(() => showToast('Gagal menyalin'));
+      } else showToast('Gagal menyalin di browser ini');
+    }
+    function getPairLangs(pair = settings.pair) { return pair === 'id-zh' ? ['id', 'zh'] : ['id', 'vi']; }
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SETTINGS);
+        if (!raw) return { ...DEFAULT_SETTINGS, apiKeys: { ...DEFAULT_SETTINGS.apiKeys } };
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_SETTINGS, ...parsed, pair: parsed.pair === 'id-zh' ? 'id-zh' : 'id-vi', apiKeys: { ...DEFAULT_SETTINGS.apiKeys, ...(parsed.apiKeys || {}) } };
+      } catch { return { ...DEFAULT_SETTINGS, apiKeys: { ...DEFAULT_SETTINGS.apiKeys } }; }
+    }
+    function saveSettings() { try { localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings)); } catch {} }
+    function loadHistory() {
+      try { const raw = localStorage.getItem(STORAGE_HISTORY); const p = raw ? JSON.parse(raw) : []; return Array.isArray(p) ? p : []; } catch { return []; }
+    }
+    function saveHistory() { try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyItems.slice(0, 150))); } catch {} }
+    function addHistoryEntry(entry) {
+      const item = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now(),
+        srcLang: entry.srcLang, dstLang: entry.dstLang, srcText: entry.srcText || '', dstText: entry.dstText || '',
+        pinyin: entry.pinyin || '', viRead: entry.viRead || '', fav: false, source: entry.source || 'auto',
+      };
+      historyItems.unshift(item);
+      if (historyItems.length > 150) historyItems.length = 150;
+      saveHistory(); renderHistory(); return item;
+    }
+    function updateNetworkUI() {
+      const dot = el('netStatusDot');
+      if (!dot) return;
+      const online = navigator.onLine !== false;
+      dot.classList.toggle('offline', !online);
+      dot.title = online ? 'Online — Fitur AI tersedia' : 'Offline — Frasa, Riwayat & Jadwal tetap aktif';
+    }
+    function getBestVoice(langCode) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const bcp = (LANG_META[langCode]?.bcp47 || 'id-ID').toLowerCase();
+      const short = bcp.split('-')[0];
+      return voices.find((v) => (v.lang || '').toLowerCase() === bcp) || voices.find((v) => (v.lang || '').toLowerCase().startsWith(short)) || null;
+    }
+    function stopSpeaking() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+      if (typeof currentSpeakCancel === 'function') { const cb = currentSpeakCancel; currentSpeakCancel = null; cb(); }
+    }
+    function speakTextSimple(text, langCode) {
+      return new Promise((resolve) => {
+        if (!text || !('speechSynthesis' in window)) { showToast('TTS tidak didukung di browser ini'); resolve(); return; }
+        stopSpeaking();
+        try {
+          const u = new SpeechSynthesisUtterance(String(text));
+          u.lang = LANG_META[langCode]?.bcp47 || 'id-ID';
+          const v = getBestVoice(langCode); if (v) u.voice = v;
+          u.rate = parseFloat(settings.speechRate) || 1.0;
+          let done = false;
+          const finish = () => { if (done) return; done = true; currentSpeakCancel = null; resolve(); };
+          currentSpeakCancel = finish; u.onend = finish; u.onerror = finish;
+          setTimeout(finish, Math.max(3000, Math.min(18000, String(text).length * 220)));
+          window.speechSynthesis.speak(u);
+        } catch { resolve(); }
+      });
+    }
+    function renderTtsDiagnostics() {
+      const box = el('ttsDiagList'); if (!box) return;
+      box.innerHTML = ['id', 'vi', 'zh'].map((code) => {
+        const m = LANG_META[code]; const v = getBestVoice(code);
+        const status = v ? `${escapeHtml(v.name)} (${escapeHtml(v.lang)})` : 'Tidak ditemukan — unduh di pengaturan TTS Android';
+        return `<div class="tts-row"><div class="min-w-0"><div style="font-weight:800;">${m.flag} ${m.name} (${m.bcp47})</div><div style="font-size:10px;color:${v ? 'var(--emerald-text)' : 'var(--amber-text)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${status}</div></div><button type="button" class="sm-btn primary" onclick="testTtsVoice('${code}')">Tes</button></div>`;
+      }).join('');
+    }
+    window.testTtsVoice = (code) => { if (TTS_SAMPLES[code]) speakTextSimple(TTS_SAMPLES[code], code); };
+    function mergeAndDownsample(chunks, inputRate, targetRate = 16000) {
+      let totalLen = 0; for (let i = 0; i < chunks.length; i++) totalLen += chunks[i].length;
+      if (!totalLen) return new Float32Array(0);
+      const merged = new Float32Array(totalLen); let offset = 0;
+      for (let i = 0; i < chunks.length; i++) { merged.set(chunks[i], offset); offset += chunks[i].length; }
+      if (inputRate <= targetRate) return merged;
+      const ratio = inputRate / targetRate; const newLen = Math.floor(merged.length / ratio); const out = new Float32Array(newLen);
+      for (let i = 0; i < newLen; i++) {
+        const idx = i * ratio; const i0 = Math.floor(idx); const i1 = Math.min(i0 + 1, merged.length - 1); const frac = idx - i0;
+        out[i] = merged[i0] * (1 - frac) + merged[i1] * frac;
+      }
+      return out;
+    }
+    function encodeWavBlob(float32Samples, sampleRate = 16000) {
+      const buffer = new ArrayBuffer(44 + float32Samples.length * 2); const view = new DataView(buffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF'); view.setUint32(4, 36 + float32Samples.length * 2, true); writeStr(8, 'WAVE');
+      writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true); writeStr(36, 'data'); view.setUint32(40, float32Samples.length * 2, true);
+      let off = 44;
+      for (let i = 0; i < float32Samples.length; i++, off += 2) {
+        const s = Math.max(-1, Math.min(1, float32Samples[i]));
+        view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      return new Blob([view], { type: 'audio/wav' });
+    }
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onloadend = () => { const d = String(r.result || ''); resolve(d.includes(',') ? d.split(',')[1] : d); };
+        r.onerror = () => reject(new Error('Gagal membaca file audio'));
+        r.readAsDataURL(blob);
+      });
+    }
+    function getProviderConfig() {
+      const pKey = PROVIDERS[settings.provider] ? settings.provider : 'gemini';
+      const def = PROVIDERS[pKey];
+      const apiKey = (settings.apiKeys && settings.apiKeys[pKey]) || '';
+      if (pKey === 'custom') {
+        return {
+          key: pKey, name: def.name, apiKey, baseUrl: (settings.customBaseUrl || '').replace(/\/+$/, ''),
+          textModel: settings.customTextModel || 'gpt-4o-mini',
+          visionModel: settings.customVisionModel || settings.customTextModel || 'gpt-4o-mini',
+          asrModel: settings.customAsrModel || '', supportsVision: true, supportsAudio: Boolean(settings.customAsrModel),
+        };
+      }
+      return { key: pKey, ...def, apiKey };
+    }
+    async function fetchWithTimeoutAndRetry(url, options, timeoutMs = 22000, maxRetries = 2) {
+      let attempt = 0;
+      while (true) {
+        const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { ...options, signal: ctrl.signal }); clearTimeout(timer);
+          if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+            attempt++; await new Promise((r) => setTimeout(r, 800 * Math.pow(2, attempt - 1))); continue;
+          }
+          return res;
+        } catch (err) {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError') throw new Error('Koneksi timeout — cek internet atau ganti Provider AI di Pengaturan.');
+          if (attempt < maxRetries) { attempt++; await new Promise((r) => setTimeout(r, 800 * Math.pow(2, attempt - 1))); continue; }
+          throw new Error('Gagal terhubung ke server AI (kemungkinan offline, CORS, atau diblokir di jaringan ini).');
+        }
+      }
+    }
+    function extractJson(text) {
+      const cleaned = String(text || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim();
+      try { return JSON.parse(cleaned); } catch {}
+      const mObj = cleaned.match(/\{[\s\S]*\}/); if (mObj) { try { return JSON.parse(mObj[0]); } catch {} }
+      const mArr = cleaned.match(/\[[\s\S]*\]/); if (mArr) { try { return JSON.parse(mArr[0]); } catch {} }
+      throw new Error('Format balasan AI tidak valid.');
+    }
+    function ensureProviderReady(cfg, need) {
+      if (navigator.onLine === false) throw new Error('Perangkat sedang offline. Gunakan Frasa Cepat & Jadwal.');
+      if (cfg.key !== 'gemini' && !cfg.apiKey.trim()) throw new Error(`API Key ${cfg.name} belum diisi. Buka Pengaturan (ikon roda gigi).`);
+      if (cfg.key === 'custom' && !cfg.baseUrl) throw new Error('Base URL endpoint kustom belum diisi di Pengaturan.');
+      if (need === 'vision' && !cfg.supportsVision) throw new Error(`${cfg.name} tidak mendukung Kamera AR. Ganti ke Zhipu AI, SiliconFlow, Qwen, atau Gemini.`);
+      if (need === 'audio' && !cfg.supportsAudio) throw new Error(`${cfg.name} tidak mendukung transkripsi audio langsung. Ganti ke Zhipu AI, SiliconFlow, atau Gemini.`);
+    }
+    async function translateTextAI(text, srcLang = 'auto', dstLang = 'auto', pair = settings.pair) {
+      const cfg = getProviderConfig(); ensureProviderReady(cfg, 'text');
+      const [pA, pB] = getPairLangs(pair);
+      const sysPrompt = `Anda adalah penerjemah akurat khusus pasangan Bahasa Indonesia (id), Tiếng Việt (vi), dan Mandarin Sederhana (zh).\nAturan:\n- Jika bahasa sumber ditentukan, gunakan itu. Jika "auto", deteksi apakah teks berbahasa "${pA}" atau "${pB}" lalu terjemahkan ke bahasa lawannya.\n- Jika tujuan adalah "zh", WAJIB isi "pinyin" dengan tanda nada akurat.\n- Jika tujuan adalah "vi", isi "viRead" dengan panduan cara baca singkat versi lidah Indonesia (contoh: "Sin cao").\n- Kembalikan HANYA JSON valid: {"srcLang":"id|vi|zh","dstLang":"id|vi|zh","dstText":"...","pinyin":"...","viRead":"..."}`;
+      const userPrompt = `Pasangan aktif: ${pA} <-> ${pB}. srcLang=${srcLang}, dstLang=${dstLang}. Teks:\n${text}`;
+      if (cfg.key === 'gemini') {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.textModel}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+        const payload = {
+          contents: [{ parts: [{ text: userPrompt }] }], systemInstruction: { parts: [{ text: sysPrompt }] },
+          generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { srcLang: { type: 'STRING' }, dstLang: { type: 'STRING' }, dstText: { type: 'STRING' }, pinyin: { type: 'STRING' }, viRead: { type: 'STRING' } }, propertyOrdering: ['srcLang', 'dstLang', 'dstText', 'pinyin', 'viRead'] } },
+        };
+        const res = await fetchWithTimeoutAndRetry(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error?.message || `Error Gemini (${res.status})`);
+        return extractJson(data?.candidates?.[0]?.content?.parts?.[0]?.text || '');
+      }
+      const res = await fetchWithTimeoutAndRetry(`${cfg.baseUrl}/chat/completions`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` },
+        body: JSON.stringify({ model: cfg.textModel, temperature: 0.2, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }] }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || `Error ${cfg.name} (${res.status})`);
+      return extractJson(data?.choices?.[0]?.message?.content || '');
+    }
+    async function translateAudioAI(wavBlob, pair = settings.pair, forcedSrc = 'auto') {
+      const cfg = getProviderConfig(); ensureProviderReady(cfg, 'audio');
+      const [pA, pB] = getPairLangs(pair);
+      const forcedDst = forcedSrc === 'auto' ? 'auto' : (forcedSrc === pA ? pB : pA);
+      if (cfg.key === 'gemini') {
+        const b64 = await blobToBase64(wavBlob);
+        const sysPrompt = `Dengarkan audio ini. Transkripkan ucapan secara akurat lalu terjemahkan.\nPasangan bahasa HANYA: ${pA} (${LANG_META[pA].name}) dan ${pB} (${LANG_META[pB].name}).\n${forcedSrc !== 'auto' ? `Bahasa pembicara adalah "${forcedSrc}", terjemahkan ke "${forcedDst}".` : `Deteksi apakah pembicara memakai "${pA}" atau "${pB}", lalu terjemahkan ke lawannya.`}\nJika audio hanya berisi keheningan/noise tanpa ucapan jelas, isi "srcText":"" dan "dstText":"". Jika tujuan "zh", isi "pinyin" bernada. Jika tujuan "vi", isi "viRead" (cara baca singkat Indonesia).`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.asrModel}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+        const payload = {
+          contents: [{ role: 'user', parts: [{ text: 'Transkrip dan terjemahkan audio berikut sesuai instruksi sistem.' }, { inlineData: { mimeType: 'audio/wav', data: b64 } }] }],
+          systemInstruction: { parts: [{ text: sysPrompt }] },
+          generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { srcLang: { type: 'STRING' }, dstLang: { type: 'STRING' }, srcText: { type: 'STRING' }, dstText: { type: 'STRING' }, pinyin: { type: 'STRING' }, viRead: { type: 'STRING' } }, propertyOrdering: ['srcLang', 'dstLang', 'srcText', 'dstText', 'pinyin', 'viRead'] } },
+        };
+        const res = await fetchWithTimeoutAndRetry(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error?.message || `Error Audio Gemini (${res.status})`);
+        return extractJson(data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+      }
+      const fd = new FormData(); fd.append('file', wavBlob, 'speech.wav'); fd.append('model', cfg.asrModel);
+      const res = await fetchWithTimeoutAndRetry(`${cfg.baseUrl}/audio/transcriptions`, { method: 'POST', headers: { 'Authorization': `Bearer ${cfg.apiKey}` }, body: fd });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || `Error ASR ${cfg.name} (${res.status})`);
+      const transcript = String(data?.text || '').trim();
+      if (!transcript) return { srcText: '', dstText: '' };
+      const tr = await translateTextAI(transcript, forcedSrc, forcedDst, pair);
+      return { ...tr, srcText: transcript };
+    }
+    async function translateImageAI(jpegBase64, pair = settings.pair) {
+      const cfg = getProviderConfig(); ensureProviderReady(cfg, 'vision');
+      const [pA, pB] = getPairLangs(pair);
+      const prompt = `Baca semua teks yang terlihat jelas di gambar ini (menu, rambu, papan nama, label).\nPasangan bahasa HANYA: ${pA} (${LANG_META[pA].name}) dan ${pB} (${LANG_META[pB].name}).\nJika teks berbahasa "${pB}", terjemahkan ke "${pA}". Jika berbahasa "${pA}", terjemahkan ke "${pB}". Jika bahasa lain, terjemahkan ke "${pA}".\nKembalikan HANYA JSON array berisi maksimal 12 blok teks utama:\n[{"orig":"teks asli","trans":"terjemahan","lang":"id|vi|zh","dstLang":"id|vi|zh","pinyin":"jika mandarin","viRead":"jika vietnam","box_2d":[ymin,xmin,ymax,xmax]}]\nGunakan koordinat box_2d skala 0 sampai 1000 (ymin, xmin, ymax, xmax). Jika tidak ada teks terbaca, kembalikan [].`;
+      if (cfg.key === 'gemini') {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.visionModel}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+        const payload = { contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: jpegBase64 } }] }], generationConfig: { responseMimeType: 'application/json' } };
+        const res = await fetchWithTimeoutAndRetry(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }, 25000);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error?.message || `Error Vision Gemini (${res.status})`);
+        const parsed = extractJson(data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]');
+        return Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+      }
+      const res = await fetchWithTimeoutAndRetry(`${cfg.baseUrl}/chat/completions`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` },
+        body: JSON.stringify({ model: cfg.visionModel, temperature: 0.1, messages: [{ role: 'user', content: [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${jpegBase64}` } }] }] }),
+      }, 28000);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || `Error Vision ${cfg.name} (${res.status})`);
+      const parsed = extractJson(data?.choices?.[0]?.message?.content || '[]');
+      return Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+    }
+    function setAutoPhase(phase, text) {
+      autoPhase = phase;
+      const pill = el('autoStatePill'), label = el('autoStateText'), skip = el('btnSkipSpeak');
+      if (!pill || !label) return;
+      pill.className = 'state-pill';
+      if (phase === 'LISTENING') pill.classList.add('listening');
+      else if (phase === 'RECORDING') pill.classList.add('recording');
+      else if (phase === 'TRANSLATING') pill.classList.add('translating');
+      else if (phase === 'SPEAKING') pill.classList.add('speaking');
+      else if (phase === 'COOLDOWN') pill.classList.add('cooldown');
+      const defaults = { IDLE: 'SIAP', LISTENING: 'MENDENGARKAN', RECORDING: 'MEREKAM SUARA...', TRANSLATING: 'MENERJEMAHKAN...', SPEAKING: 'BERBICARA...', COOLDOWN: 'JEDA ANTI-GEMA' };
+      label.textContent = text || defaults[phase] || 'SIAP';
+      if (skip) skip.classList.toggle('hidden', phase !== 'SPEAKING');
+    }
+    async function requestWakeLock() { if (!settings.wakeLock || !('wakeLock' in navigator)) return; try { wakeLockRef = await navigator.wakeLock.request('screen'); } catch {} }
+    function releaseWakeLock() { try { if (wakeLockRef) { wakeLockRef.release(); wakeLockRef = null; } } catch {} }
+    function resizeVadCanvas() {
+      const c = el('vadCanvas'); if (!c || !c.parentElement) return;
+      const rect = c.parentElement.getBoundingClientRect(); if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = Math.floor(rect.width * dpr); c.height = Math.floor(rect.height * dpr);
+    }
+    function drawVadFrame(rms = 0) {
+      const c = el('vadCanvas'); if (!c || !c.width || !c.height) return;
+      const ctx = c.getContext('2d'); const w = c.width, h = c.height;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.clearRect(0, 0, w, h);
+      const barCount = 32, gap = w * 0.008, barW = (w - gap * (barCount + 1)) / barCount, lvl = Math.min(1, rms * 5.5);
+      for (let i = 0; i < barCount; i++) {
+        const wave = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.45 + performance.now() * 0.008));
+        const bh = isAutoRunning ? Math.max(h * 0.08, h * 0.85 * Math.min(1, lvl * wave + 0.06)) : h * 0.14;
+        const x = gap + i * (barW + gap), y = (h - bh) / 2;
+        ctx.fillStyle = autoPhase === 'RECORDING' ? '#E11D48' : (autoPhase === 'LISTENING' ? '#10B981' : (autoPhase === 'SPEAKING' ? '#6366F1' : (isDark ? '#475569' : '#CBD5E1')));
+        ctx.fillRect(x, y, barW, bh);
+      }
+      const thY = h - Math.min(h - 4, settings.vadThreshold * 5.5 * h);
+      ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = Math.max(1.5, h * 0.03); ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(0, thY); ctx.lineTo(w, thY); ctx.stroke(); ctx.setLineDash([]);
+    }
+    async function startAutoMode() {
+      if (isAutoRunning) return;
+      if (activeTab === 'camera') stopCamera();
+      isAutoRunning = true;
+      el('btnAutoToggle').classList.add('running'); el('btnAutoToggleLabel').textContent = 'Hentikan Otomatis';
+      el('interimBox').classList.add('hidden');
+      await requestWakeLock(); resizeVadCanvas();
+      if (settings.engine === 'web_speech') {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { showToast('Web Speech tidak didukung — dialihkan ke AI Audio Otomatis'); settings.engine = 'ai_audio'; saveSettings(); syncSettingsUI(); }
+        else { startWebSpeechLoop(SR); return; }
+      }
+      await startVadAiAudio();
+    }
+    function stopAutoMode() {
+      isAutoRunning = false; clearTimeout(cooldownTimer); cancelAnimationFrame(vadRafId); stopSpeaking(); releaseWakeLock();
+      if (speechRec) { try { speechRec.onend = null; speechRec.stop(); } catch {} speechRec = null; }
+      if (pcmProcessor) { try { pcmProcessor.disconnect(); } catch {} pcmProcessor = null; }
+      if (micSource) { try { micSource.disconnect(); } catch {} micSource = null; }
+      if (micStream) { try { micStream.getTracks().forEach((t) => t.stop()); } catch {} micStream = null; }
+      if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; }
+      analyser = null; pcmChunks = [];
+      el('btnAutoToggle').classList.remove('running'); el('btnAutoToggleLabel').textContent = 'Mulai Otomatis';
+      el('interimBox').classList.add('hidden'); setAutoPhase('IDLE'); drawVadFrame(0);
+    }
+    async function startVadAiAudio() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast('Browser tidak mendukung mikrofon'); stopAutoMode(); return; }
+      try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+      catch { showToast('Izin mikrofon ditolak atau tidak tersedia'); stopAutoMode(); return; }
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        pcmSampleRate = audioCtx.sampleRate || 48000;
+        micSource = audioCtx.createMediaStreamSource(micStream);
+        analyser = audioCtx.createAnalyser(); analyser.fftSize = 1024; micSource.connect(analyser);
+        pcmProcessor = audioCtx.createScriptProcessor(4096, 1, 1);
+        pcmProcessor.onaudioprocess = (ev) => { if (!isAutoRunning || autoPhase !== 'RECORDING') return; pcmChunks.push(new Float32Array(ev.inputBuffer.getChannelData(0))); };
+        micSource.connect(pcmProcessor); pcmProcessor.connect(audioCtx.destination);
+        setAutoPhase('LISTENING');
+        const td = new Float32Array(analyser.fftSize);
+        const tick = () => {
+          if (!isAutoRunning) return;
+          analyser.getFloatTimeDomainData(td); let sum = 0; for (let i = 0; i < td.length; i++) sum += td[i] * td[i];
+          const rms = Math.sqrt(sum / td.length); drawVadFrame(rms);
+          const now = Date.now();
+          if (autoPhase === 'LISTENING') { if (rms > settings.vadThreshold) { pcmChunks = []; speechStartedAt = now; lastVoiceAt = now; setAutoPhase('RECORDING'); } }
+          else if (autoPhase === 'RECORDING') {
+            if (rms > settings.vadThreshold * 0.85) lastVoiceAt = now;
+            const dur = now - speechStartedAt;
+            if (now - lastVoiceAt >= settings.silenceMs || dur >= 14000) {
+              const captured = pcmChunks.slice(); pcmChunks = [];
+              if (dur >= 420 && captured.length) processAutoAudioChunks(captured); else setAutoPhase('LISTENING');
+            }
+          }
+          vadRafId = requestAnimationFrame(tick);
+        };
+        vadRafId = requestAnimationFrame(tick);
+      } catch (err) { showToast('Gagal mengaktifkan mesin audio: ' + err.message); stopAutoMode(); }
+    }
+    async function processAutoAudioChunks(chunks) {
+      setAutoPhase('TRANSLATING');
+      try {
+        const wavBlob = encodeWavBlob(mergeAndDownsample(chunks, pcmSampleRate, 16000), 16000);
+        const result = await translateAudioAI(wavBlob, settings.pair, 'auto');
+        if (!result || !result.srcText || !result.dstText) { if (isAutoRunning) setAutoPhase('LISTENING'); return; }
+        const entry = addHistoryEntry({ srcLang: result.srcLang || getPairLangs()[0], dstLang: result.dstLang || getPairLangs()[1], srcText: result.srcText, dstText: result.dstText, pinyin: result.pinyin || '', viRead: result.viRead || '', source: 'auto' });
+        sessionFeed.unshift(entry); renderSessionFeed();
+        if (settings.autoSpeak && isAutoRunning) { setAutoPhase('SPEAKING'); await speakTextSimple(entry.dstText, entry.dstLang); }
+      } catch (err) { showToast(err.message || 'Gagal menerjemahkan suara', 3600); }
+      if (!isAutoRunning) return;
+      setAutoPhase('COOLDOWN');
+      cooldownTimer = setTimeout(() => { if (isAutoRunning) setAutoPhase('LISTENING'); }, settings.cooldownMs);
+    }
+    function startWebSpeechLoop(SR) {
+      const [pA] = getPairLangs(); setAutoPhase('LISTENING');
+      const run = () => {
+        if (!isAutoRunning || autoPhase === 'TRANSLATING' || autoPhase === 'SPEAKING' || autoPhase === 'COOLDOWN') return;
+        const rec = new SR(); speechRec = rec; rec.lang = LANG_META[pA].bcp47; rec.interimResults = true; rec.continuous = false;
+        rec.onresult = async (ev) => {
+          let interim = '', finalTxt = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) { const t = ev.results[i][0].transcript; if (ev.results[i].isFinal) finalTxt += t; else interim += t; }
+          const box = el('interimBox');
+          if (interim) { box.textContent = interim; box.classList.remove('hidden'); setAutoPhase('RECORDING'); }
+          if (finalTxt.trim()) {
+            box.classList.add('hidden'); setAutoPhase('TRANSLATING');
+            try {
+              const res = await translateTextAI(finalTxt.trim(), 'auto', 'auto', settings.pair);
+              const entry = addHistoryEntry({ srcLang: res.srcLang || pA, dstLang: res.dstLang || getPairLangs()[1], srcText: finalTxt.trim(), dstText: res.dstText, pinyin: res.pinyin || '', viRead: res.viRead || '', source: 'auto_ws' });
+              sessionFeed.unshift(entry); renderSessionFeed();
+              if (settings.autoSpeak && isAutoRunning) { setAutoPhase('SPEAKING'); await speakTextSimple(entry.dstText, entry.dstLang); }
+            } catch (err) { showToast(err.message, 3400); }
+            if (isAutoRunning) { setAutoPhase('COOLDOWN'); cooldownTimer = setTimeout(() => { if (isAutoRunning) { setAutoPhase('LISTENING'); run(); } }, settings.cooldownMs); }
+          }
+        };
+        rec.onerror = () => {};
+        rec.onend = () => { if (isAutoRunning && (autoPhase === 'LISTENING' || autoPhase === 'RECORDING')) setTimeout(() => run(), 250); };
+        try { rec.start(); } catch {}
+      };
+      run();
+    }
+    function renderSessionFeed() {
+      const box = el('sessionFeed'); if (!box) return;
+      if (!sessionFeed.length) {
+        const [a, b] = getPairLangs();
+        box.innerHTML = `<div class="empty-state"><p class="empty-title">Siap Menerjemahkan ${LANG_META[a].flag} ${LANG_META[a].short} ↔ ${LANG_META[b].flag} ${LANG_META[b].short}</p><p class="empty-sub">Ketuk <strong>Mulai Otomatis</strong> lalu mulai berbicara. Aplikasi otomatis mendeteksi bahasa, menerjemahkan, dan membacakan hasilnya tanpa gema.</p></div>`;
+        return;
+      }
+      box.innerHTML = sessionFeed.map((item) => renderTranslationCardHtml(item, true)).join('');
+    }
+    function renderTranslationCardHtml(item, showTime = true) {
+      const srcM = LANG_META[item.srcLang] || LANG_META.id, dstM = LANG_META[item.dstLang] || LANG_META.vi;
+      const timeStr = showTime ? new Date(item.ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+      return `<article class="feed-item"><div class="feed-head"><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="lang-badge ${srcM.code}">${srcM.flag} ${srcM.short}</span><span style="font-size:10px;color:var(--text-muted);">→</span><span class="lang-badge ${dstM.code}">${dstM.flag} ${dstM.short}</span></div><span class="feed-time">${escapeHtml(timeStr)}</span></div><p class="feed-src">${escapeHtml(item.srcText)}</p><div class="feed-dst-box"><p class="feed-dst">${escapeHtml(item.dstText)}</p>${item.pinyin ? `<p class="hint-pinyin">Pinyin: ${escapeHtml(item.pinyin)}</p>` : ''}${item.viRead ? `<p class="hint-vi">Cara baca: ${escapeHtml(item.viRead)}</p>` : ''}</div><div class="feed-actions"><button type="button" class="sm-btn primary" onclick="playHistoryById('${item.id}')">🔊 Putar</button><button type="button" class="sm-btn" onclick="copyHistoryById('${item.id}')">Salin</button><button type="button" class="sm-btn" onclick="toggleFavById('${item.id}')">${item.fav ? '⭐ Favorit' : '☆ Simpan'}</button><button type="button" class="sm-btn danger" onclick="deleteHistoryById('${item.id}')" style="margin-left:auto;">Hapus</button></div></article>`;
+    }
+    window.playHistoryById = (id) => { const it = historyItems.find((h) => h.id === id) || sessionFeed.find((h) => h.id === id); if (it) speakTextSimple(it.dstText, it.dstLang); };
+    window.copyHistoryById = (id) => { const it = historyItems.find((h) => h.id === id) || sessionFeed.find((h) => h.id === id); if (it) copyText(it.dstText); };
+    window.toggleFavById = (id) => {
+      const it = historyItems.find((h) => h.id === id); if (!it) return; it.fav = !it.fav; saveHistory();
+      const s = sessionFeed.find((h) => h.id === id); if (s) s.fav = it.fav; renderHistory(); renderSessionFeed();
+    };
+    window.deleteHistoryById = (id) => {
+      historyItems = historyItems.filter((h) => h.id !== id); sessionFeed = sessionFeed.filter((h) => h.id !== id);
+      saveHistory(); renderHistory(); renderSessionFeed();
+    };
+    function syncManualPairUI() {
+      const [pA, pB] = getPairLangs();
+      el('dualFlagA').textContent = LANG_META[pA].flag; el('dualLabelA').textContent = LANG_META[pA].name;
+      el('dualFlagB').textContent = LANG_META[pB].flag; el('dualLabelB').textContent = LANG_META[pB].name;
+      const srcSel = el('selManualSrc'), dstSel = el('selManualDst');
+      if (srcSel && dstSel) { srcSel.value = pA; dstSel.value = pB; }
+    }
+    async function handleDualPress(side) {
+      if (isAutoRunning) stopAutoMode();
+      const btnId = side === 'A' ? 'btnDualA' : 'btnDualB', subId = side === 'A' ? 'dualSubA' : 'dualSubB';
+      if (dualRecSide === side) {
+        const chunks = dualChunks.slice(), rate = dualRate; cleanupDualRec(); el(subId).textContent = 'Menerjemahkan...';
+        try {
+          const wav = encodeWavBlob(mergeAndDownsample(chunks, rate, 16000), 16000);
+          const [pA, pB] = getPairLangs(), forcedSrc = side === 'A' ? pA : pB;
+          const res = await translateAudioAI(wav, settings.pair, forcedSrc);
+          if (!res || !res.srcText || !res.dstText) showToast('Tidak ada ucapan yang terdengar jelas');
+          else {
+            const entry = addHistoryEntry({ srcLang: res.srcLang || forcedSrc, dstLang: res.dstLang || (side === 'A' ? pB : pA), srcText: res.srcText, dstText: res.dstText, pinyin: res.pinyin || '', viRead: res.viRead || '', source: 'manual_dual' });
+            showManualResult(entry); if (settings.autoSpeak) speakTextSimple(entry.dstText, entry.dstLang);
+          }
+        } catch (err) { showToast(err.message, 3400); }
+        el(subId).textContent = 'Ketuk untuk bicara'; return;
+      }
+      if (dualRecSide) cleanupDualRec();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast('Mikrofon tidak didukung di browser ini'); return; }
+      try {
+        dualStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        dualCtx = new (window.AudioContext || window.webkitAudioContext)(); if (dualCtx.state === 'suspended') await dualCtx.resume();
+        dualRate = dualCtx.sampleRate || 48000;
+        const src = dualCtx.createMediaStreamSource(dualStream);
+        dualProcessor = dualCtx.createScriptProcessor(4096, 1, 1); dualChunks = [];
+        dualProcessor.onaudioprocess = (ev) => { dualChunks.push(new Float32Array(ev.inputBuffer.getChannelData(0))); };
+        src.connect(dualProcessor); dualProcessor.connect(dualCtx.destination);
+        dualRecSide = side; el(btnId).classList.add('recording'); el(subId).textContent = 'Merekam... ketuk selesai';
+      } catch { showToast('Izin mikrofon ditolak'); }
+    }
+    function cleanupDualRec() {
+      dualRecSide = null;
+      if (dualProcessor) { try { dualProcessor.disconnect(); } catch {} dualProcessor = null; }
+      if (dualStream) { try { dualStream.getTracks().forEach((t) => t.stop()); } catch {} dualStream = null; }
+      if (dualCtx) { try { dualCtx.close(); } catch {} dualCtx = null; }
+      el('btnDualA')?.classList.remove('recording'); el('btnDualB')?.classList.remove('recording');
+      if (el('dualSubA')) el('dualSubA').textContent = 'Ketuk untuk bicara';
+      if (el('dualSubB')) el('dualSubB').textContent = 'Ketuk untuk bicara';
+    }
+    function showManualResult(entry) {
+      const card = el('manualResultCard'); if (!card) return;
+      card.innerHTML = renderTranslationCardHtml(entry, false); card.classList.remove('hidden');
+    }
+    async function handleManualTranslate() {
+      const txt = (el('manualInput').value || '').trim(); if (!txt) { showToast('Ketik teks terlebih dahulu'); return; }
+      const src = el('selManualSrc').value, dst = el('selManualDst').value;
+      if (src === dst) { showToast('Bahasa sumber dan tujuan harus berbeda'); return; }
+      const btn = el('btnManualTranslate'); btn.disabled = true; btn.textContent = 'Menerjemahkan...';
+      try {
+        const pair = (src === 'zh' || dst === 'zh') ? 'id-zh' : 'id-vi';
+        const res = await translateTextAI(txt, src, dst, pair);
+        const entry = addHistoryEntry({ srcLang: src, dstLang: dst, srcText: txt, dstText: res.dstText || '', pinyin: res.pinyin || '', viRead: res.viRead || '', source: 'manual_text' });
+        showManualResult(entry); if (settings.autoSpeak) speakTextSimple(entry.dstText, entry.dstLang);
+      } catch (err) { showToast(err.message, 3500); }
+      btn.disabled = false; btn.textContent = 'Terjemahkan';
+    }
+    async function startCamera() {
+      stopCameraStreamOnly(); camStaticMode = false; camFrozen = false;
+      el('camStaticImg').classList.add('hidden'); el('camVideo').classList.remove('hidden'); el('btnCamFreeze').textContent = 'Bekukan';
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        el('camPlaceholder').classList.remove('hidden'); el('camPlaceholderText').textContent = 'Kamera tidak didukung di browser ini. Gunakan tombol Pilih Foto dari Galeri.'; return;
+      }
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+        const v = el('camVideo'); v.srcObject = camStream; v.classList.toggle('mirror', camFacing === 'user'); await v.play();
+        el('camPlaceholder').classList.add('hidden'); el('camStatusText').textContent = 'Kamera siap';
+        if (camAutoScan) scheduleNextCamScan(900);
+      } catch {
+        el('camPlaceholder').classList.remove('hidden'); el('camPlaceholderText').textContent = 'Izin kamera belum tersedia atau diblokir. Gunakan tombol Pilih Foto dari Galeri.';
+      }
+    }
+    function stopCameraStreamOnly() { clearTimeout(camScanTimer); if (camStream) { try { camStream.getTracks().forEach((t) => t.stop()); } catch {} camStream = null; } camTorchOn = false; }
+    function stopCamera() { stopCameraStreamOnly(); el('camScanLine')?.classList.add('hidden'); }
+    function syncCamAutoBtn() { const btn = el('btnCamAutoMode'); if (btn) btn.textContent = camAutoScan ? 'LIVE ON' : 'MANUAL'; }
+    function captureFrameBase64(fromImg = false) {
+      const stage = fromImg ? el('camStaticImg') : el('camVideo'); if (!stage) return null;
+      const srcW = fromImg ? stage.naturalWidth : stage.videoWidth, srcH = fromImg ? stage.naturalHeight : stage.videoHeight;
+      if (!srcW || !srcH) return null;
+      const scale = Math.min(1, 960 / Math.max(srcW, srcH)), c = document.createElement('canvas');
+      c.width = Math.round(srcW * scale); c.height = Math.round(srcH * scale);
+      c.getContext('2d').drawImage(stage, 0, 0, c.width, c.height);
+      return { base64: c.toDataURL('image/jpeg', 0.72).split(',')[1], width: srcW, height: srcH, canvas: c };
+    }
+    function frameChangedEnough(canvas) {
+      const tc = document.createElement('canvas'); tc.width = 24; tc.height = 18;
+      const ctx = tc.getContext('2d'); ctx.drawImage(canvas, 0, 0, 24, 18);
+      const px = ctx.getImageData(0, 0, 24, 18).data;
+      if (!camLastThumb) { camLastThumb = px; return true; }
+      let diff = 0; for (let i = 0; i < px.length; i += 4) diff += Math.abs(px[i] - camLastThumb[i]) + Math.abs(px[i + 1] - camLastThumb[i + 1]) + Math.abs(px[i + 2] - camLastThumb[i + 2]);
+      if (diff / (24 * 18 * 3) > 12) { camLastThumb = px; return true; } return false;
+    }
+    function scheduleNextCamScan(delay = 2800) { clearTimeout(camScanTimer); if (!camAutoScan || activeTab !== 'camera' || camFrozen || camStaticMode || !camStream) return; camScanTimer = setTimeout(() => runCameraScan(false), delay); }
+    async function runCameraScan(manual = true) {
+      if (camScanBusy) return;
+      const frame = captureFrameBase64(camStaticMode); if (!frame) { if (manual) showToast('Tidak ada gambar untuk dipindai'); return; }
+      if (!manual && !frameChangedEnough(frame.canvas)) { scheduleNextCamScan(2400); return; }
+      camScanBusy = true; camLastSrcSize = { w: frame.width, h: frame.height };
+      el('camScanLine').classList.remove('hidden'); el('camStatusText').textContent = 'Memindai teks...';
+      try {
+        const blocks = await translateImageAI(frame.base64, settings.pair);
+        camResults = Array.isArray(blocks) ? blocks : []; camActiveIdx = -1;
+        renderCamOverlays(frame.width, frame.height); renderCamResultsList();
+        el('camStatusText').textContent = camResults.length ? `${camResults.length} teks ditemukan` : 'Tidak ada teks terbaca';
+      } catch (err) { el('camStatusText').textContent = 'Gagal memindai'; if (manual) showToast(err.message, 3400); }
+      camScanBusy = false; el('camScanLine').classList.add('hidden');
+      if (camAutoScan && !camStaticMode && !camFrozen) scheduleNextCamScan(3200);
+    }
+    function renderCamOverlays(srcW, srcH) {
+      const overlay = el('camOverlay'), stage = el('camStage'); if (!overlay || !stage) return;
+      const rect = stage.getBoundingClientRect(); if (!rect.width || !rect.height || !srcW || !srcH) return;
+      const scale = Math.max(rect.width / srcW, rect.height / srcH), dispW = srcW * scale, dispH = srcH * scale;
+      const offX = (rect.width - dispW) / 2, offY = (rect.height - dispH) / 2, mirror = !camStaticMode && camFacing === 'user';
+      overlay.innerHTML = camResults.map((b, i) => {
+        if (!Array.isArray(b.box_2d) || b.box_2d.length !== 4) return '';
+        const [ymin, xmin, ymax, xmax] = b.box_2d.map((v) => Math.max(0, Math.min(1000, Number(v) || 0)));
+        let x1 = offX + (xmin / 1000) * dispW, x2 = offX + (xmax / 1000) * dispW;
+        if (mirror) { const mx1 = rect.width - x2, mx2 = rect.width - x1; x1 = mx1; x2 = mx2; }
+        const y1 = offY + (ymin / 1000) * dispH, y2 = offY + (ymax / 1000) * dispH;
+        return `<div class="ar-box ${i === camActiveIdx ? 'active' : ''}" style="left:${x1}px;top:${y1}px;width:${Math.max(36, x2 - x1)}px;height:${Math.max(20, y2 - y1)}px;" onclick="selectCamBlock(${i})">${escapeHtml(b.trans || b.orig || '')}</div>`;
+      }).join('');
+    }
+    window.selectCamBlock = (idx) => {
+      camActiveIdx = idx; const b = camResults[idx]; if (!b) return;
+      document.querySelectorAll('.ar-box').forEach((node, i) => node.classList.toggle('active', i === idx));
+      speakTextSimple(b.trans || b.orig, b.dstLang || getPairLangs()[0]);
+    };
+    function renderCamResultsList() {
+      const box = el('camResultsDrawer'); if (!box) return;
+      if (!camResults.length) { box.innerHTML = `<p class="tl-note" style="text-align:center;margin:8px 0;">Arahkan kamera ke menu, rambu, atau tulisan lalu ketuk tombol rana (biru) di atas.</p>`; return; }
+      box.innerHTML = camResults.map((b, i) => `<div class="phrase-line" style="align-items:flex-start;"><div class="min-w-0"><p class="phrase-txt">${escapeHtml(b.trans || '')}</p><p class="tl-note">${escapeHtml(b.orig || '')}</p>${b.pinyin ? `<p class="hint-pinyin">${escapeHtml(b.pinyin)}</p>` : ''}${b.viRead ? `<p class="hint-vi">${escapeHtml(b.viRead)}</p>` : ''}</div><div style="display:flex;gap:4px;flex-shrink:0;"><button type="button" class="sm-btn primary" onclick="selectCamBlock(${i})">🔊</button><button type="button" class="sm-btn" onclick="saveCamBlock(${i})">Simpan</button></div></div>`).join('');
+    }
+    window.saveCamBlock = (i) => {
+      const b = camResults[i]; if (!b) return;
+      addHistoryEntry({ srcLang: b.lang || getPairLangs()[1], dstLang: b.dstLang || getPairLangs()[0], srcText: b.orig || '', dstText: b.trans || '', pinyin: b.pinyin || '', viRead: b.viRead || '', source: 'camera' });
+      showToast('Tersimpan ke Riwayat');
+    };
+    function renderPhraseCategories() {
+      const strip = el('phraseCategories'); if (!strip) return;
+      strip.innerHTML = PHRASE_CATS.map((c) => `<button type="button" class="filter-chip ${activePhraseCat === c.id ? 'active' : ''}" onclick="setPhraseCat('${c.id}')">${escapeHtml(c.label)}</button>`).join('');
+    }
+    window.setPhraseCat = (id) => { activePhraseCat = id; renderPhraseCategories(); renderPhrases(); };
+    function renderPhrases() {
+      const list = el('phraseList'); if (!list) return;
+      const q = (el('phraseSearch')?.value || '').trim().toLowerCase();
+      const filtered = PHRASES.filter((p) => (activePhraseCat === 'all' || p.cat === activePhraseCat) && (!q || `${p.id} ${p.vi} ${p.viRead} ${p.zh} ${p.py}`.toLowerCase().includes(q)));
+      if (!filtered.length) { list.innerHTML = `<div class="empty-state"><p class="empty-title">Frasa tidak ditemukan</p></div>`; return; }
+      list.innerHTML = filtered.map((p) => {
+        const viIdx = regItinText(p.vi), zhIdx = regItinText(p.zh), idIdx = regItinText(p.id);
+        return `<div class="phrase-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"><p class="phrase-id">${escapeHtml(p.id)}</p><button type="button" class="sm-btn" onclick="speakPhraseByIdx(${idIdx}, 'id')">🔊 ID</button></div><div class="phrase-line"><div class="min-w-0"><p class="phrase-txt">🇻🇳 ${escapeHtml(p.vi)}</p><p class="hint-vi">Cara baca: ${escapeHtml(p.viRead)}</p></div><div style="display:flex;gap:4px;flex-shrink:0;"><button type="button" class="sm-btn" onclick="copyItinText(${viIdx})">Salin</button><button type="button" class="sm-btn primary" onclick="speakPhraseByIdx(${viIdx}, 'vi')">🔊</button></div></div><div class="phrase-line"><div class="min-w-0"><p class="phrase-txt">🇨🇳 ${escapeHtml(p.zh)}</p><p class="hint-pinyin">Pinyin: ${escapeHtml(p.py)}</p></div><div style="display:flex;gap:4px;flex-shrink:0;"><button type="button" class="sm-btn" onclick="copyItinText(${zhIdx})">Salin</button><button type="button" class="sm-btn primary" onclick="speakPhraseByIdx(${zhIdx}, 'zh')">🔊</button></div></div></div>`;
+      }).join('');
+    }
+    window.speakPhraseByIdx = (idx, lang) => { const txt = itinTextList[idx]; if (txt) speakTextSimple(txt, lang); };
+    function renderHistory() {
+      const box = el('historyList'); if (!box) return;
+      const q = (el('historySearch')?.value || '').trim().toLowerCase();
+      const filtered = historyItems.filter((h) => {
+        if (activeHistoryFilter === 'FAV' && !h.fav) return false;
+        if (['id', 'vi', 'zh'].includes(activeHistoryFilter) && h.srcLang !== activeHistoryFilter && h.dstLang !== activeHistoryFilter) return false;
+        return !q || `${h.srcText} ${h.dstText} ${h.pinyin} ${h.viRead}`.toLowerCase().includes(q);
+      });
+      if (!filtered.length) { box.innerHTML = `<div class="empty-state"><p class="empty-title">Belum ada riwayat</p><p class="empty-sub">Hasil terjemahan dari tab Otomatis, Manual, dan Kamera akan tersimpan di sini.</p></div>`; return; }
+      box.innerHTML = filtered.map((h) => renderTranslationCardHtml(h, true)).join('');
+    }
+    function loadItinChecks() { try { const p = JSON.parse(localStorage.getItem(STORAGE_ITIN_CHECK) || '{}'); return p && typeof p === 'object' ? p : {}; } catch { return {}; } }
+    function saveItinChecks() { try { localStorage.setItem(STORAGE_ITIN_CHECK, JSON.stringify(itinChecks)); } catch {} }
+    function getTodayIdStr() { try { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; } catch { return ''; } }
+    function getInitialItinDate() { const t = getTodayIdStr(); return ITIN_DAYS.some((d) => d.id === t) ? t : '2026-12-18'; }
+    function regItinText(str) { const val = String(str || ''); if (itinTextMap.has(val)) return itinTextMap.get(val); const idx = itinTextList.length; itinTextList.push(val); itinTextMap.set(val, idx); return idx; }
+    window.copyItinText = (idx) => { const txt = itinTextList[idx]; if (txt) copyText(txt); };
+    window.speakItinZh = (idx) => { const txt = itinTextList[idx]; if (txt) speakTextSimple(txt, 'zh'); };
+    window.selectItinDate = (dateId) => { selectedItinDate = dateId; activeItinSub = 'daily'; renderItinerary(true); };
+    window.openItinHotel = () => { activeItinSub = 'hotels'; renderItinerary(false); };
+    window.toggleItinCheck = (id, checked) => { itinChecks[id] = !!checked; saveItinChecks(); renderItinerary(false); };
+    function renderCnPill(label, zh, py) {
+      if (!zh) return ''; const idx = regItinText(zh);
+      return `<span class="cn-pill"><span>${escapeHtml(label ? label + ': ' : '')}${escapeHtml(zh)}${py ? ' · ' + escapeHtml(py) : ''}</span><button type="button" onclick="copyItinText(${idx})" title="Salin ke DiDi/Peta">Salin</button><button type="button" onclick="speakItinZh(${idx})" title="Putar suara Mandarin">🔊</button></span>`;
+    }
+    function renderItinerary(scrollToChip = false) {
+      const strip = el('itinDateStrip'), searchWrap = el('itinSearchWrap'), content = el('itinContent');
+      if (!strip || !content) return;
+      document.querySelectorAll('.itin-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.isub === activeItinSub));
+      const showDates = activeItinSub === 'daily', showSearch = activeItinSub === 'places' || activeItinSub === 'food';
+      strip.classList.toggle('hidden', !showDates); if (searchWrap) searchWrap.classList.toggle('hidden', !showSearch);
+      const todayId = getTodayIdStr();
+      if (showDates) {
+        strip.innerHTML = ITIN_DAYS.map((d) => `<button type="button" data-date="${d.id}" onclick="selectItinDate('${d.id}')" class="date-chip ${d.id === selectedItinDate ? 'active' : ''}">${d.id === todayId ? '<span class="date-today-dot"></span>' : ''}<span class="date-chip-day">${escapeHtml(d.dayShort)}</span><span class="date-chip-num">${escapeHtml(d.dateNum)}</span><span class="date-chip-city">${escapeHtml(d.cityShort)}</span></button>`).join('');
+        if (scrollToChip) requestAnimationFrame(() => { const a = strip.querySelector('.date-chip.active'); if (a && a.scrollIntoView) a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); });
+        const idx = Math.max(0, ITIN_DAYS.findIndex((d) => d.id === selectedItinDate)), day = ITIN_DAYS[idx];
+        const prev = idx > 0 ? ITIN_DAYS[idx - 1] : null, next = idx < ITIN_DAYS.length - 1 ? ITIN_DAYS[idx + 1] : null;
+        const hotelObj = day.hotelKey ? ITIN_HOTELS.find((h) => h.key === day.hotelKey) : null;
+        content.innerHTML = `<div class="itin-hero"><div class="itin-hero-top"><div class="min-w-0"><div class="itin-hero-date">${escapeHtml(day.dayShort)}, ${escapeHtml(day.dateNum)} ${escapeHtml(day.monthShort)} 2026${day.id === todayId ? ' · HARI INI' : ''}</div><h2 class="itin-hero-title">${escapeHtml(day.city)}</h2></div><span class="hero-pill">Hari ${idx + 1}/12</span></div><p class="itin-hero-sub">${escapeHtml(day.mainActivity)}</p><div class="itin-hero-badges"><span class="hero-pill">🚄 ${escapeHtml(day.transportSummary)}</span>${day.groupNote ? `<span class="hero-pill group">👥 ${escapeHtml(day.groupNote)}</span>` : ''}</div>${hotelObj ? `<button type="button" onclick="openItinHotel()" class="hero-hotel-btn">🏨 ${escapeHtml(hotelObj.name)} — Lihat Alamat Mandarin →</button>` : ''}</div>${day.alertText ? `<div class="itin-alert ${day.alertTone === 'warn' ? 'warn' : (day.alertTone === 'info' ? 'info' : '')}"><strong>Catatan:</strong> ${escapeHtml(day.alertText)}</div>` : ''}<div class="itin-legend"><span><span class="badge-pasti">Pasti</span> dari e-tiket/proposal</span><span><span class="badge-est">Est.</span> perkiraan waktu</span><span><span class="badge-group">11 org</span> jam maju rombongan</span></div><div class="itin-timeline">${day.items.map((it) => { const cnHtml = Array.isArray(it.cn) && it.cn.length ? `<div class="cn-row">${it.cn.map((c) => renderCnPill(c.label, c.zh, c.py)).join('')}</div>` : ''; return `<div class="tl-item"><div class="tl-time-col"><span class="tl-time">${escapeHtml(it.time)}</span>${it.exact ? '<span class="badge-pasti">Pasti</span>' : '<span class="badge-est">Est.</span>'}${it.groupTime ? `<span class="badge-group">Grup ${escapeHtml(it.groupTime)}</span>` : ''}</div><div class="tl-rail"><span class="tl-dot ${escapeHtml(it.type || 'spot')}"></span><span class="tl-line"></span></div><div class="tl-card ${it.exact ? 'pasti' : ''}"><div class="tl-card-head"><p class="tl-title">${escapeHtml(it.title)}</p></div>${it.note ? `<p class="tl-note">${escapeHtml(it.note)}</p>` : ''}${cnHtml}</div></div>`; }).join('')}</div><div class="itin-nav-row">${prev ? `<button type="button" onclick="selectItinDate('${prev.id}')" class="ghost-btn">← ${escapeHtml(prev.dateNum)} ${escapeHtml(prev.monthShort)}</button>` : '<div></div>'}${next ? `<button type="button" onclick="selectItinDate('${next.id}')" class="primary-btn">${escapeHtml(next.dateNum)} ${escapeHtml(next.monthShort)} →</button>` : '<div></div>'}</div>`;
+        return;
+      }
+      if (activeItinSub === 'recap') {
+        content.innerHTML = `<div class="itin-alert info"><strong>Ketuk baris tanggal</strong> untuk membuka detail jam per jam. Semua penerbangan & kereta sudah terkonfirmasi; hanya hotel Ho Chi Minh City (28 Des) yang belum ada datanya.</div><div class="itin-table-wrap"><table class="itin-table"><thead><tr><th>Tanggal</th><th>Kota & Hotel</th><th>Aktivitas Utama</th></tr></thead><tbody>${ITIN_DAYS.map((d) => `<tr class="clickable-row" onclick="selectItinDate('${d.id}')"><td style="white-space:nowrap;font-weight:800;color:var(--accent-text);">${escapeHtml(d.dayShort)} ${escapeHtml(d.dateNum)} ${escapeHtml(d.monthShort)}${d.id === todayId ? ' ●' : ''}</td><td><strong>${escapeHtml(d.city)}</strong><br><span style="font-size:9.5px;color:var(--text-muted);">${escapeHtml(d.hotelLabel)}</span></td><td>${escapeHtml(d.mainActivity)}<br><span style="font-size:9.5px;color:var(--teal-text);font-weight:600;">${escapeHtml(d.transportSummary)}</span></td></tr>`).join('')}</tbody></table></div><p class="itin-city-head">Jam Berangkat Hotel — Rombongan 11 Orang</p><div class="itin-table-wrap"><table class="itin-table"><thead><tr><th>Tgl</th><th>Tujuan</th><th>Grup (11 org)</th><th>Harian</th></tr></thead><tbody>${ITIN_GROUP_TABLE.map((r) => `<tr class="clickable-row" onclick="selectItinDate('${r.date}')"><td style="white-space:nowrap;font-weight:800;color:var(--accent-text);">${escapeHtml(r.label)}</td><td>${escapeHtml(r.dest)}</td><td style="font-weight:800;color:var(--amber-text);white-space:nowrap;">${escapeHtml(r.group)}</td><td style="white-space:nowrap;">${escapeHtml(r.daily)}</td></tr>`).join('')}</tbody></table></div><div class="itin-alert">* <strong>Catatan 23 Des:</strong> Tabel rombongan dokumen mencatat <strong>12.45</strong> (vs jadwal harian <strong>13.00</strong>) untuk Hangzhou East — pastikan jam kumpul bersama rombongan. Kumpul di lobi 10 menit sebelum jam berangkat.</div>`;
+        return;
+      }
+      if (activeItinSub === 'hotels') {
+        content.innerHTML = `<div class="itin-alert info">Salin nama resmi hotel dalam huruf Mandarin dari aplikasi booking agar cocok di DiDi / Baidu Maps.</div>${ITIN_HOTELS.map((h) => { const addrIdx = h.zh ? regItinText(h.zh) : -1, stIdx = h.stationZh ? regItinText(h.stationZh) : -1; return `<div class="itin-ref-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"><div><span class="lang-badge ${h.key === 'hcmc' ? 'vi' : 'zh'}">${escapeHtml(h.city)}</span><h3 style="margin:5px 0 2px;font-size:14.5px;font-weight:800;">${escapeHtml(h.name)}</h3><p class="tl-note">${escapeHtml(h.dates)}</p></div></div><p class="itin-kv"><strong>Alamat:</strong> ${escapeHtml(h.address)}</p>${h.zh ? `<div class="cn-row"><span class="cn-pill"><span>${escapeHtml(h.zh)}</span><button type="button" onclick="copyItinText(${addrIdx})">Salin</button><button type="button" onclick="speakItinZh(${addrIdx})">🔊</button></span></div>` : ''}<p class="itin-kv"><strong>Metro:</strong> ${escapeHtml(h.metro)}</p><p class="itin-kv"><strong>Stasiun:</strong> ${escapeHtml(h.station)} ${stIdx >= 0 ? `<button type="button" class="sm-btn" style="padding:2px 6px;font-size:9.5px;margin-left:4px;" onclick="copyItinText(${stIdx})">Salin</button>` : ''}</p></div>`; }).join('')}`;
+        return;
+      }
+      if (activeItinSub === 'places') {
+        const q = (el('itinSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = ITIN_PLACES_CN.filter((p) => !q || `${p.city} ${p.name} ${p.zh} ${p.py} ${p.note}`.toLowerCase().includes(q));
+        if (!filtered.length) { content.innerHTML = `<div class="empty-state"><p class="empty-title">Tempat tidak ditemukan</p></div>`; return; }
+        const cities = [...new Set(filtered.map((p) => p.city))];
+        content.innerHTML = `<div class="itin-alert info">Ketuk <strong>Salin</strong> lalu tempel langsung ke Baidu Maps, Amap, atau DiDi.</div>${cities.map((city) => `<p class="itin-city-head">${escapeHtml(city)}</p>${filtered.filter((p) => p.city === city).map((p) => { const idx = regItinText(p.zh); return `<div class="phrase-line" style="background:var(--bg-surface);border:1px solid var(--border);border-radius:15px;padding:10px 12px;align-items:flex-start;"><div class="min-w-0"><p class="phrase-txt">${escapeHtml(p.name)}</p><p class="hint-pinyin">${escapeHtml(p.zh)} · ${escapeHtml(p.py)}</p>${p.note ? `<p class="tl-note" style="margin-top:2px;">${escapeHtml(p.note)}</p>` : ''}</div><div style="display:flex;gap:4px;flex-shrink:0;"><button type="button" class="sm-btn" onclick="copyItinText(${idx})">Salin</button><button type="button" class="sm-btn primary" onclick="speakItinZh(${idx})">🔊</button></div></div>`; }).join('')}`).join('')}`;
+        return;
+      }
+      if (activeItinSub === 'food') {
+        const q = (el('itinSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = ITIN_FOOD.filter((f) => !q || `${f.city} ${f.cat} ${f.name} ${f.zh} ${f.py} ${f.note}`.toLowerCase().includes(q));
+        if (!filtered.length) { content.innerHTML = `<div class="empty-state"><p class="empty-title">Kuliner tidak ditemukan</p></div>`; return; }
+        const cities = [...new Set(filtered.map((f) => f.city))];
+        content.innerHTML = `<div class="itin-alert">Restoran ramai (Si Ji Min Fu, Da Dong, Xiao Da Dong, Dong Lai Shun, Greentea) sebaiknya direservasi untuk 11 orang.</div>${cities.map((city) => `<p class="itin-city-head">${escapeHtml(city)}</p>${filtered.filter((f) => f.city === city).map((f) => { const idx = f.zh ? regItinText(f.zh) : -1; return `<div class="phrase-line" style="background:var(--bg-surface);border:1px solid var(--border);border-radius:15px;padding:10px 12px;align-items:flex-start;"><div class="min-w-0"><span class="badge-est" style="margin-bottom:3px;">${escapeHtml(f.cat)}</span><p class="phrase-txt">${escapeHtml(f.name)}</p>${f.zh ? `<p class="hint-pinyin">${escapeHtml(f.zh)}${f.py ? ' · ' + escapeHtml(f.py) : ''}</p>` : ''}${f.note ? `<p class="tl-note" style="margin-top:2px;">${escapeHtml(f.note)}</p>` : ''}</div>${idx >= 0 ? `<div style="display:flex;gap:4px;flex-shrink:0;"><button type="button" class="sm-btn" onclick="copyItinText(${idx})">Salin</button><button type="button" class="sm-btn primary" onclick="speakItinZh(${idx})">🔊</button></div>` : ''}</div>`; }).join('')}`).join('')}`;
+        return;
+      }
+      const doneCount = ITIN_CHECKLIST.filter((c) => itinChecks[c.id]).length, pct = Math.round((doneCount / ITIN_CHECKLIST.length) * 100);
+      const groups = [...new Set(ITIN_CHECKLIST.map((c) => c.group))];
+      content.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:6px;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12.5px;">Progres Persiapan Rombongan</strong><span class="badge-pasti">${doneCount}/${ITIN_CHECKLIST.length} (${pct}%)</span></div><div style="width:100%;height:8px;border-radius:999px;background:var(--bg-subtle);overflow:hidden;"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#1A73E8,#10B981);border-radius:999px;transition:width 0.2s ease;"></div></div></div>${groups.map((grp) => `<p class="itin-city-head">${escapeHtml(grp)}</p>${ITIN_CHECKLIST.filter((c) => c.group === grp).map((c) => `<label class="check-row ${itinChecks[c.id] ? 'done' : ''}"><input type="checkbox" ${itinChecks[c.id] ? 'checked' : ''} onchange="toggleItinCheck('${c.id}', this.checked)" /><div class="min-w-0"><p class="check-title">${escapeHtml(c.title)}</p><p class="check-sub">${escapeHtml(c.sub)}</p></div></label>`).join('')}`).join('')}`;
+    }
+    function applyTheme(theme) {
+      settings.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', settings.theme);
+      el('iconMoon')?.classList.toggle('hidden', settings.theme === 'dark'); el('iconSun')?.classList.toggle('hidden', settings.theme !== 'dark');
+      const metaTheme = document.querySelector('meta[name="theme-color"]'); if (metaTheme) metaTheme.setAttribute('content', settings.theme === 'dark' ? '#0B1120' : '#1A73E8');
+      saveSettings(); drawVadFrame(0);
+    }
+    function syncPairChips() { document.querySelectorAll('.pair-chip').forEach((btn) => btn.classList.toggle('active', btn.dataset.pair === settings.pair)); syncManualPairUI(); if (!sessionFeed.length) renderSessionFeed(); }
+    function syncProviderFields() {
+      const sel = el('selProvider'); if (!sel) return;
+      const pKey = PROVIDERS[sel.value] ? sel.value : 'gemini', def = PROVIDERS[pKey];
+      el('providerHint').textContent = def.hint || '';
+      el('inputApiKey').value = (settings.apiKeys && settings.apiKeys[pKey]) || '';
+      el('inputApiKey').placeholder = pKey === 'gemini' ? 'Kosongkan untuk Gemini Preview...' : `Tempel API Key ${def.name}...`;
+      el('customEndpointFields').classList.toggle('hidden', pKey !== 'custom');
+      el('inputCustomUrl').value = settings.customBaseUrl || ''; el('inputCustomTextModel').value = settings.customTextModel || '';
+      el('inputCustomVisionModel').value = settings.customVisionModel || ''; el('inputCustomAsrModel').value = settings.customAsrModel || '';
+    }
+    function syncSettingsUI() {
+      applyTheme(settings.theme);
+      if (el('selProvider')) { el('selProvider').value = PROVIDERS[settings.provider] ? settings.provider : 'gemini'; syncProviderFields(); }
+      el('activeProviderBadge').textContent = getProviderConfig().name;
+      el('toggleAutoSpeak').checked = !!settings.autoSpeak; el('toggleWakeLock').checked = !!settings.wakeLock;
+      el('selEngine').value = settings.engine === 'web_speech' ? 'web_speech' : 'ai_audio';
+      el('selSpeechRate').value = String(settings.speechRate || 1.0);
+      el('rangeVadThreshold').value = settings.vadThreshold; el('valVadThreshold').textContent = Number(settings.vadThreshold).toFixed(3);
+      el('rangeSilenceMs').value = settings.silenceMs; el('valSilenceMs').textContent = `${settings.silenceMs} ms`;
+      el('rangeCooldownMs').value = settings.cooldownMs; el('valCooldownMs').textContent = `${settings.cooldownMs} ms`;
+      syncPairChips(); syncCamAutoBtn();
+    }
+    function setPwaStatus(msg) { const p = el('pwaStatusText'); if (p) p.textContent = msg; }
+    function syncInstallButtons(available) {
+      const hdrBtn = el('btnInstallPwa'), setBtn = el('btnPwaInstallSet');
+      if (hdrBtn) hdrBtn.classList.toggle('hidden', !available);
+      if (setBtn) { setBtn.disabled = !available; setBtn.textContent = available ? 'Pasang App' : 'Belum / Terpasang'; }
+    }
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) { showToast('Buka dari Chrome Android (HTTPS GitHub Pages) untuk memasang aplikasi.'); return; }
+      try { deferredInstallPrompt.prompt(); const c = await deferredInstallPrompt.userChoice; if (c && c.outcome === 'accepted') showToast('Aplikasi sedang dipasang...'); }
+      catch { showToast('Dialog pemasangan dibatalkan'); }
+      deferredInstallPrompt = null; syncInstallButtons(false);
+    }
+    function downloadPwaIconPng(size, maskable, filename) {
+      try {
+        const canvas = document.createElement('canvas'); canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext('2d'), grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#1E3A8A'); grad.addColorStop(0.55, '#1A73E8'); grad.addColorStop(1, '#0EA5E9');
+        ctx.clearRect(0, 0, size, size); ctx.save();
+        if (!maskable) {
+          const r = size * 0.22; ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(size - r, 0);
+          ctx.quadraticCurveTo(size, 0, size, r); ctx.lineTo(size, size - r); ctx.quadraticCurveTo(size, size, size - r, size);
+          ctx.lineTo(r, size); ctx.quadraticCurveTo(0, size, 0, size - r); ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0); ctx.closePath(); ctx.clip();
+        }
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, size, size);
+        const glow = ctx.createRadialGradient(size * 0.25, size * 0.2, size * 0.04, size * 0.25, size * 0.2, size * 0.7);
+        glow.addColorStop(0, 'rgba(255,255,255,0.22)'); glow.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, size, size); ctx.restore();
+        const cx = size / 2, cy = size / 2, rad = size * (maskable ? 0.24 : 0.29);
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(4, size * (maskable ? 0.042 : 0.048)); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+        const latOffset = rad * 0.36, latHalfW = Math.sqrt(Math.max(0, rad * rad - latOffset * latOffset));
+        ctx.beginPath(); ctx.moveTo(cx - latHalfW, cy - latOffset); ctx.lineTo(cx + latHalfW, cy - latOffset);
+        ctx.moveTo(cx - latHalfW, cy + latOffset); ctx.lineTo(cx + latHalfW, cy + latOffset); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, cy, rad * 0.44, rad, 0, 0, Math.PI * 2); ctx.stroke();
+        canvas.toBlob((blob) => {
+          if (!blob) { showToast('Gagal membuat file PNG'); return; }
+          const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = filename;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast(`Mengunduh ${filename}`);
+        }, 'image/png');
+      } catch (err) { showToast('Gagal membuat ikon: ' + (err && err.message ? err.message : 'Error')); }
+    }
+    async function initPWA() {
+      const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+      const isHttpsOrLocal = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!('serviceWorker' in navigator) || !isHttpsOrLocal) { setPwaStatus('Mode Preview / lokal — Service Worker & instalasi PWA aktif otomatis setelah diunggah ke GitHub Pages (HTTPS).'); syncInstallButtons(false); return; }
+      try {
+        swRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        setPwaStatus(standalone ? 'Terpasang sebagai aplikasi & mode offline Service Worker aktif.' : 'Service Worker aktif (siap diproses di PWABuilder & dipakai offline).');
+        swRegistration.addEventListener('updatefound', () => {
+          const nw = swRegistration.installing; if (!nw) return;
+          nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) { setPwaStatus('Versi baru tersedia — ketuk "Perbarui Cache" untuk memuat pembaruan.'); showToast('Pembaruan aplikasi siap diterapkan'); } });
+        });
+        let reloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading) return; reloading = true; window.location.reload(); });
+      } catch { setPwaStatus('Service Worker belum terdaftar (pastikan sw.js ada di folder yang sama di GitHub Pages).'); }
+    }
+    async function checkAndApplyPwaUpdate() {
+      if (!swRegistration) { showToast('Service Worker belum aktif di lingkungan ini'); return; }
+      try { await swRegistration.update(); if (swRegistration.waiting) { swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' }); showToast('Menerapkan pembaruan...'); } else showToast('Cache aplikasi sudah versi terbaru'); }
+      catch { showToast('Gagal memeriksa pembaruan (sedang offline?)'); }
+    }
+    function bindEvents() {
+      el('btnTheme').addEventListener('click', () => applyTheme(settings.theme === 'dark' ? 'light' : 'dark'));
+      el('btnOpenSettings').addEventListener('click', () => { syncProviderFields(); renderTtsDiagnostics(); el('providerTestResult').classList.add('hidden'); el('settingsSheet').classList.remove('hidden'); });
+      el('btnCloseSettings').addEventListener('click', () => el('settingsSheet').classList.add('hidden'));
+      el('settingsSheet').addEventListener('click', (e) => { if (e.target === el('settingsSheet')) el('settingsSheet').classList.add('hidden'); });
+      el('btnConfirmCancel').addEventListener('click', closeConfirmModal);
+      el('btnConfirmOk').addEventListener('click', () => { const cb = confirmCallback; closeConfirmModal(); if (cb) cb(); });
+      el('selProvider').addEventListener('change', syncProviderFields);
+      el('btnSaveProvider').addEventListener('click', () => {
+        const pKey = el('selProvider').value; settings.provider = pKey; settings.apiKeys[pKey] = el('inputApiKey').value.trim();
+        if (pKey === 'custom') { settings.customBaseUrl = el('inputCustomUrl').value.trim(); settings.customTextModel = el('inputCustomTextModel').value.trim(); settings.customVisionModel = el('inputCustomVisionModel').value.trim(); settings.customAsrModel = el('inputCustomAsrModel').value.trim(); }
+        saveSettings(); el('activeProviderBadge').textContent = getProviderConfig().name; showToast(`Provider ${getProviderConfig().name} disimpan`);
+      });
+      el('btnTestProvider').addEventListener('click', async () => {
+        const pKey = el('selProvider').value; settings.provider = pKey; settings.apiKeys[pKey] = el('inputApiKey').value.trim();
+        if (pKey === 'custom') { settings.customBaseUrl = el('inputCustomUrl').value.trim(); settings.customTextModel = el('inputCustomTextModel').value.trim(); settings.customVisionModel = el('inputCustomVisionModel').value.trim(); settings.customAsrModel = el('inputCustomAsrModel').value.trim(); }
+        saveSettings(); el('activeProviderBadge').textContent = getProviderConfig().name;
+        const out = el('providerTestResult'); out.className = 'itin-alert info'; out.textContent = 'Menguji koneksi AI...'; out.classList.remove('hidden');
+        const t0 = performance.now();
+        try { const r = await translateTextAI('Halo', 'id', 'zh', 'id-zh'); const ms = Math.round(performance.now() - t0); out.className = 'itin-alert info'; out.textContent = `Berhasil (${ms} ms)! Contoh: "${r.dstText || ''}" ${r.pinyin ? '(' + r.pinyin + ')' : ''}`; }
+        catch (err) { out.className = 'itin-alert warn'; out.textContent = `Gagal: ${err.message}`; }
+      });
+      el('toggleAutoSpeak').addEventListener('change', (e) => { settings.autoSpeak = e.target.checked; saveSettings(); });
+      el('toggleWakeLock').addEventListener('change', (e) => { settings.wakeLock = e.target.checked; saveSettings(); if (!e.target.checked) releaseWakeLock(); else if (isAutoRunning) requestWakeLock(); });
+      el('selEngine').addEventListener('change', (e) => { settings.engine = e.target.value; saveSettings(); if (isAutoRunning) { stopAutoMode(); showToast('Mode dihentikan — silakan mulai ulang dengan mesin baru'); } });
+      el('selSpeechRate').addEventListener('change', (e) => { settings.speechRate = parseFloat(e.target.value) || 1.0; saveSettings(); });
+      el('rangeVadThreshold').addEventListener('input', (e) => { settings.vadThreshold = parseFloat(e.target.value); el('valVadThreshold').textContent = settings.vadThreshold.toFixed(3); saveSettings(); });
+      el('rangeSilenceMs').addEventListener('input', (e) => { settings.silenceMs = parseInt(e.target.value, 10); el('valSilenceMs').textContent = `${settings.silenceMs} ms`; saveSettings(); });
+      el('rangeCooldownMs').addEventListener('input', (e) => { settings.cooldownMs = parseInt(e.target.value, 10); el('valCooldownMs').textContent = `${settings.cooldownMs} ms`; saveSettings(); });
+      document.querySelectorAll('.pair-chip').forEach((btn) => btn.addEventListener('click', () => { settings.pair = btn.dataset.pair === 'id-zh' ? 'id-zh' : 'id-vi'; saveSettings(); syncPairChips(); if (activeTab === 'camera' && (camStream || camStaticMode)) { camLastThumb = null; runCameraScan(true); } }));
+      el('btnAutoToggle').addEventListener('click', () => { if (isAutoRunning) stopAutoMode(); else startAutoMode(); });
+      el('btnSkipSpeak').addEventListener('click', () => stopSpeaking());
+      el('btnDualA').addEventListener('click', () => handleDualPress('A'));
+      el('btnDualB').addEventListener('click', () => handleDualPress('B'));
+      el('selManualSrc').addEventListener('change', (e) => { const s = e.target.value, dstSel = el('selManualDst'); if (s === 'id' && dstSel.value === 'id') dstSel.value = settings.pair === 'id-zh' ? 'zh' : 'vi'; if (s === 'vi' || s === 'zh') dstSel.value = 'id'; });
+      el('selManualDst').addEventListener('change', (e) => { const d = e.target.value, srcSel = el('selManualSrc'); if (d === 'id' && srcSel.value === 'id') srcSel.value = settings.pair === 'id-zh' ? 'zh' : 'vi'; if (d === 'vi' || d === 'zh') srcSel.value = 'id'; });
+      el('btnSwapManual').addEventListener('click', () => { const s = el('selManualSrc'), d = el('selManualDst'), t = s.value; s.value = d.value; d.value = t; });
+      el('btnManualTranslate').addEventListener('click', handleManualTranslate);
+      el('btnManualClear').addEventListener('click', () => { el('manualInput').value = ''; el('manualResultCard').classList.add('hidden'); });
+      el('btnCamAutoMode').addEventListener('click', () => { camAutoScan = !camAutoScan; syncCamAutoBtn(); if (camAutoScan && !camStaticMode && !camFrozen && camStream) scheduleNextCamScan(400); else clearTimeout(camScanTimer); });
+      el('btnCamShutter').addEventListener('click', () => runCameraScan(true));
+      el('btnCamFreeze').addEventListener('click', () => { const v = el('camVideo'); if (!camStream || camStaticMode) return; camFrozen = !camFrozen; if (camFrozen) { v.pause(); el('btnCamFreeze').textContent = 'Lanjut'; clearTimeout(camScanTimer); } else { v.play(); el('btnCamFreeze').textContent = 'Bekukan'; if (camAutoScan) scheduleNextCamScan(800); } });
+      el('btnCamFlip').addEventListener('click', () => { camFacing = camFacing === 'environment' ? 'user' : 'environment'; startCamera(); });
+      el('btnCamTorch').addEventListener('click', async () => {
+        if (!camStream) { showToast('Kamera belum aktif'); return; }
+        const track = camStream.getVideoTracks()[0]; if (!track || !track.getCapabilities || !track.getCapabilities().torch) { showToast('Flash tidak didukung kamera ini'); return; }
+        camTorchOn = !camTorchOn; try { await track.applyConstraints({ advanced: [{ torch: camTorchOn }] }); } catch { showToast('Gagal mengatur flash'); }
+      });
+      const triggerPick = () => el('camFileInput').click();
+      el('btnCamGallery').addEventListener('click', triggerPick); el('btnCamPickFallback').addEventListener('click', triggerPick);
+      el('camFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          stopCameraStreamOnly(); camStaticMode = true; const img = el('camStaticImg');
+          img.onload = () => { el('camVideo').classList.add('hidden'); img.classList.remove('hidden'); el('camPlaceholder').classList.add('hidden'); runCameraScan(true); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file); e.target.value = '';
+      });
+      el('phraseSearch').addEventListener('input', renderPhrases);
+      el('historySearch').addEventListener('input', renderHistory);
+      document.querySelectorAll('#historyFilters .filter-chip').forEach((btn) => btn.addEventListener('click', () => { activeHistoryFilter = btn.dataset.hfilter; document.querySelectorAll('#historyFilters .filter-chip').forEach((b) => b.classList.toggle('active', b === btn)); renderHistory(); }));
+      el('btnClearHistory').addEventListener('click', () => {
+        if (!historyItems.length) { showToast('Riwayat sudah kosong'); return; }
+        openConfirmModal('Hapus Semua Riwayat?', 'Semua catatan terjemahan (termasuk Favorit) akan dihapus dari perangkat ini.', () => { historyItems = []; sessionFeed = []; saveHistory(); renderHistory(); renderSessionFeed(); showToast('Riwayat dibersihkan'); });
+      });
+      document.querySelectorAll('.itin-sub-btn').forEach((btn) => btn.addEventListener('click', () => { activeItinSub = btn.dataset.isub; if (el('itinSearchInput')) el('itinSearchInput').value = ''; renderItinerary(activeItinSub === 'daily'); }));
+      el('itinSearchInput').addEventListener('input', () => renderItinerary(false));
+      const VIEW_MAP = { auto: 'viewAuto', manual: 'viewManual', camera: 'viewCamera', phrases: 'viewPhrases', history: 'viewHistory', itinerary: 'viewItinerary' };
+      document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab, prevTab = activeTab; if (!VIEW_MAP[tab]) return; activeTab = tab;
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        Object.entries(VIEW_MAP).forEach(([k, viewId]) => el(viewId)?.classList.toggle('hidden', k !== tab));
+        if (prevTab === 'camera' && tab !== 'camera') stopCamera();
+        if (prevTab === 'manual' && tab !== 'manual' && dualRecSide) cleanupDualRec();
+        if (tab === 'camera') { if (isAutoRunning) stopAutoMode(); if (!camStaticMode) startCamera(); }
+        else if (tab === 'manual') { if (isAutoRunning) stopAutoMode(); syncManualPairUI(); }
+        else if (tab === 'auto') requestAnimationFrame(() => { resizeVadCanvas(); drawVadFrame(0); });
+        else if (tab === 'itinerary') renderItinerary(activeItinSub === 'daily');
+        else if (tab === 'phrases') renderPhrases();
+        else if (tab === 'history') renderHistory();
+      }));
+      el('btnInstallPwa').addEventListener('click', triggerPwaInstall);
+      el('btnPwaInstallSet').addEventListener('click', triggerPwaInstall);
+      el('btnPwaUpdate').addEventListener('click', checkAndApplyPwaUpdate);
+      el('btnDlIcon192').addEventListener('click', () => downloadPwaIconPng(192, false, 'icon-192.png'));
+      el('btnDlIcon512').addEventListener('click', () => downloadPwaIconPng(512, false, 'icon-512.png'));
+      el('btnDlIconMask').addEventListener('click', () => downloadPwaIconPng(512, true, 'icon-maskable-512.png'));
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; syncInstallButtons(true); });
+      window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; syncInstallButtons(false); setPwaStatus('Aplikasi THI goes to CHN berhasil dipasang!'); showToast('Aplikasi terpasang di perangkat'); });
+      window.addEventListener('online', updateNetworkUI);
+      window.addEventListener('offline', updateNetworkUI);
+      window.addEventListener('resize', () => { resizeVadCanvas(); drawVadFrame(0); if (activeTab === 'camera' && camResults.length && camLastSrcSize.w && camLastSrcSize.h) renderCamOverlays(camLastSrcSize.w, camLastSrcSize.h); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(camScanTimer); else if (activeTab === 'camera' && camAutoScan && !camFrozen && !camStaticMode && camStream) scheduleNextCamScan(500); });
+    }
+    function init() {
+      try {
+        updateNetworkUI(); syncSettingsUI(); resizeVadCanvas(); drawVadFrame(0);
+        renderSessionFeed(); renderPhraseCategories(); renderPhrases(); renderHistory();
+        renderItinerary(false); renderCamResultsList(); renderTtsDiagnostics(); bindEvents();
+        if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => renderTtsDiagnostics();
+        try {
+          const params = new URLSearchParams(window.location.search), reqTab = params.get('tab');
+          if (reqTab && ['auto', 'manual', 'camera', 'phrases', 'history', 'itinerary'].includes(reqTab)) {
+            const targetBtn = document.querySelector(`.nav-btn[data-tab="${reqTab}"]`); if (targetBtn) targetBtn.click();
+          }
+        } catch {}
+        initPWA();
+      } catch (err) { showToast('Terjadi kendala saat memuat: ' + (err && err.message ? err.message : 'Error'), 4500); }
+    }
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>

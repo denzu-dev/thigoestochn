@@ -1,0 +1,91 @@
+{
+  "id": "./",
+  "name": "THI goes to CHN — Penerjemah & Itinerary China",
+  "short_name": "THI to CHN",
+  "description": "Penerjemah suara otomatis, dua arah, kamera AR real-time (ID ↔ VI & ID ↔ ZH), frasa wisata, dan itinerary China Winter Holiday 18–29 Des 2026.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#1A73E8",
+  "theme_color": "#1A73E8",
+  "categories": [
+    "travel",
+    "utilities",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kamera AR",
+      "short_name": "Kamera",
+      "description": "Pindai & terjemahkan teks langsung dengan kamera",
+      "url": "./?tab=camera",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Frasa Wisata",
+      "short_name": "Frasa",
+      "description": "Buka frasa cepat wisata & di China (offline)",
+      "url": "./?tab=phrases",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Jadwal China",
+      "short_name": "Jadwal",
+      "description": "Buka itinerary China Winter Holiday 18–29 Des 2026",
+      "url": "./?tab=itinerary",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
